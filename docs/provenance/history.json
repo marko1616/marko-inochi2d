@@ -1,0 +1,266 @@
+[
+  [
+    1,
+    "e504cef72f37a8914281bf7bfcfa7229d172107d",
+    "2d77ff5a2b1d0ca809d42d88a991e79963a3dab9",
+    "peach-rig/2026-11-23-front/",
+    "feat(peach-rig): deliver offline front puppet with fox tail",
+    1
+  ],
+  [
+    2,
+    "e95ab27c000f53d1f61c1ac55dc52042faec6379",
+    "44454339140fff9260a5b5ce7484509574e7d95d",
+    "peach-rig/2026-11-23-front-v2/",
+    "feat(peach-rig): repaint hidden seams and articulate hair and tail",
+    1
+  ],
+  [
+    3,
+    "a1a2e10fd6bb754626e98f14fe418d674d41fc33",
+    "214d5988bb186bba00d944aad2ae6e55fd23bde3",
+    "peach-rig/2026-11-23-front-v3/",
+    "feat(peach-rig): articulate gaze arms fringe and garment accessories",
+    1
+  ],
+  [
+    4,
+    "a4e46b4c97bace2279ee044d2dd677277f6c5500",
+    "9d1465c9ff94763eccdb6dc09e6ec3461b879d4d",
+    "peach-rig/2026-11-23-front-v3p1/",
+    "fix(peach-rig): decouple neck and repair exposed hair and garment seams",
+    1
+  ],
+  [
+    5,
+    "559015c2278982576df4f3d951d71d0569142788",
+    "196b863d1d4aad1f572be323aff999ea43a1f894",
+    "peach-rig/2026-11-23-front-v4/",
+    "feat(peach-rig): separate scalp and hair under a shared roll joint",
+    1
+  ],
+  [
+    6,
+    "4743e7f6054ab1a3f4b02c25d141bc73ee5c14f1",
+    "25366000c37e1aa1b00fb0fc818ea6fa648a93df",
+    "peach-rig/2026-11-23-front-v5/",
+    "fix(peach-rig): restore fringe contour and key near and far face planes",
+    1
+  ],
+  [
+    7,
+    "729a96583f4c8229315f40dd456fd4cb76d8bd16",
+    "029e4abdd13bb5d0396776bffc647759a6e78af0",
+    "peach-rig/2026-11-23-front-v6/",
+    "fix(peach-rig): redraw gesture perspectives and exposed materials",
+    1
+  ],
+  [
+    8,
+    "2a9365d25fc8c1b0c12dfc827fb192f9fc977290",
+    "fe53b089cc7eebcb98571e3f96a2b433e5d7eb15",
+    "peach-rig/2026-11-23-front-v7/",
+    "fix(peach-rig): repaint ear roots and overlap sleeve and collar seams",
+    19
+  ],
+  [
+    9,
+    "fd7baab8fadde98701b9989b85285d8ed76bb6e4",
+    "501f05a64f0a11ff0d4e4ce46b6817f15fd4fe0b",
+    "peach-rig/2026-11-23-intuition-audit/",
+    "docs(peach-rig): audit occlusion and gesture continuity",
+    0
+  ],
+  [
+    10,
+    "a73978cf274200e13f2e71b567f6f1312db4b264",
+    "eab436cf0d1459bb546f7318c7c7e07765276f41",
+    "peach-rig/2026-11-23-front-v8/",
+    "feat(peach-rig): articulate continuous hand poses and fix occlusion",
+    21
+  ],
+  [
+    11,
+    "82c01a53bc718837832a4563ccf1d0b380b11b91",
+    "3ebe760f0d9f11020ef9d3f397e4c65976f9651f",
+    "peach-rig/2026-11-23-front-v9/",
+    "fix(peach-rig): separate gesture intent and preserve cloth and ear perspective",
+    21
+  ],
+  [
+    12,
+    "e6d7cf8a12812ccdefc3fcef337e2061ed152637",
+    "56dad43caf46a353acd804b3a84b566fc00a4b06",
+    "peach-rig/2026-11-23-front-v9/",
+    "chore(peach-rig): package verified peach nine offline model",
+    0
+  ],
+  [
+    13,
+    "5eaf40bc035e59ea887b4b9670bb9c631b734dc3",
+    "172c85462f2d621e6bffd5ff3ce1554c78366209",
+    "peach-rig/2026-11-23-front-v10/",
+    "fix(peach-rig): relax both resting gloves to an oblique pose",
+    21
+  ],
+  [
+    14,
+    "a43cd5b9c01bd05dd2f86f25e31eb8e9f3e2a285",
+    "81ef33aac7c522a7da6208a315b0441d361ce34e",
+    "peach-rig/2026-11-23-front-v10/",
+    "chore(peach-rig): package verified peach ten model",
+    0
+  ],
+  [
+    15,
+    "4e9bcc73664df43dff84c96864e8bea752ae4ff4",
+    "e1a5292cd769ff0369330f54c6bc823ea591a9d6",
+    "peach-rig/2026-11-23-v10-independent/",
+    "docs(peach-rig): audit pose continuity, color remnants and texture frequencies",
+    6
+  ],
+  [
+    16,
+    "194ed6673ebe462b1809d51906f541759423ebf6",
+    "9357ed3e8033b552c2c1e1b9cc18459227c94a5f",
+    "peach-rig/2026-11-23-v10-independent/",
+    "chore(peach-rig): package independent audit evidence",
+    0
+  ],
+  [
+    17,
+    "79fd07a543ff0769016a1d96a5073e838d9c478d",
+    "7baa00026f75cee7d0767edd9775b2c72599c944",
+    "peach-rig/2026-11-23-front-v11/",
+    "fix(peach-rig): restore motion continuity and artwork ownership",
+    21
+  ],
+  [
+    18,
+    "f508e264f50059f030ae35b3931a220e3d0b4d6b",
+    "8869a1a50d63097540416b3d489afd1a016dca9f",
+    "peach-rig/2026-11-23-front-v11/",
+    "feat(peach-rig): add independent expressive brows and mouth",
+    23
+  ],
+  [
+    19,
+    "b4f1bf345badd0fa0df04683cfc0d307b994bdfc",
+    "8bda79063dee5cc468e048b37a73f11cca3bc4da",
+    "peach-rig/2026-11-23-front-v11/",
+    "docs(peach-rig): isolate local matte defects from fine texture",
+    10
+  ],
+  [
+    20,
+    "e48b12f5d8318fca641b2f30e9f39959327eac63",
+    "4a5ed27ecf28f91784b0972a3d8f551b32fadb7a",
+    "peach-rig/2026-11-23-front-v11/",
+    "chore(peach-rig): package layered peach eleven delivery",
+    0
+  ],
+  [
+    21,
+    "4ec51a3a0e1c0f4db359fdbd6378afaf32b93c84",
+    "bfc20d2d0f1e7aabe771bad97780c34e89bfe760",
+    "peach-rig/2026-11-23-front-v11-release/",
+    "fix(peach-rig): restore motion continuity and artwork ownership",
+    21
+  ],
+  [
+    22,
+    "f36eb2616fc8e0ef12a229ac3bec04697e6e2347",
+    "c17419e5afcb27ee96e5556eec61b08b34a6b63f",
+    "peach-rig/2026-11-23-front-v11-release/",
+    "feat(peach-rig): add independent expressive brows and mouth",
+    23
+  ],
+  [
+    23,
+    "02fc19965c9289b629a803b63042dd0f63d08c00",
+    "612a433ffa003a6a8bb97cee9b30b5d43aa9c4f6",
+    "peach-rig/2026-11-23-front-v11-release/",
+    "docs(peach-rig): isolate local matte defects from fine texture",
+    10
+  ],
+  [
+    24,
+    "3d263b5248614eb732ee0c152f65826cc0612750",
+    "603172164a527fe21c228d80ccbc47b4ccffb4f5",
+    "peach-rig/2026-11-23-front-v11-release/",
+    "chore(peach-rig): package layered peach eleven delivery",
+    0
+  ],
+  [
+    25,
+    "46d89813067129e7c6da77bff138a45b4cf9e907",
+    "c7b6fa95c1d7e2991d755b170b4dcf71203c8493",
+    "peach-rig/2026-11-23-front-v12/",
+    "feat(peach-rig): stage compact face turns and repaint inner folds",
+    25
+  ],
+  [
+    26,
+    "690014bb367d2f6c906c8c505d57a88d828dd69d",
+    "1caa7d12818458713c91da38e4630330c99ae8f4",
+    "peach-rig/2026-11-23-front-v12/",
+    "chore(peach-rig): package verified peach twelve release",
+    0
+  ],
+  [
+    27,
+    "b3583ac90a6b2ba97e94c9ced2cedbc88d29e2fc",
+    "574a5ecfe6b4c2dcd504d8aa10cb9ff1e38b5bbd",
+    "peach-rig/2026-11-23-expression-pairs/",
+    "art(peach-rig): compare jaw length and mouth contours independently",
+    1
+  ],
+  [
+    28,
+    "c1b9d0c03811c59f4d484fc780749102bae2e959",
+    "3faa446798ad5faa184557ddd8fc24242a3827f5",
+    "peach-rig/2026-11-23-expression-pairs-02/",
+    "art(peach-rig): compare rounded mouths on the selected face",
+    1
+  ],
+  [
+    29,
+    "ea483e1c47ef9d218921de59fa797a42cb7bf242",
+    "60cff7d15af47d475bfd84edb0ae9ed2b46db029",
+    "peach-rig/2026-11-23-expression-pairs-03/",
+    "art(peach-rig): audition four synchronized brow performances",
+    1
+  ],
+  [
+    30,
+    "7ac1a0f699c30d43234dd36affa59f7c8f78d79a",
+    "58a1c4ea098338b98436f60858b0eefb509fadac",
+    "peach-rig/2026-11-23-expression-pairs-04/",
+    "art(peach-rig): stage eleven timed reactions with living releases",
+    1
+  ],
+  [
+    31,
+    "3ce1f0f5d7a6145a834fa062daaf01c81f3ef2f4",
+    "581a656452e6fedb6776f4467d8c3da43c29a243",
+    "peach-rig/2026-11-23-expression-pairs-05/",
+    "art(peach-rig): cross facial layouts with acting rhythms",
+    1
+  ],
+  [
+    32,
+    "5c1df0d9ec9c8f511e447bd68d6f25c857da0f12",
+    "28505f9ec1f489008b62cc5d2fafa8ee865bcd28",
+    "peach-rig/2026-11-23-front-v13/",
+    "feat(peach-rig): release curated full-body peach thirteen model",
+    34
+  ],
+  [
+    33,
+    "f29bfa9e7d3b0bf5ab187c37da3c9a2801ea53e7",
+    "78989de80c1f2bc6e88a2f08c711bc0f68717d6b",
+    "peach-rig/2026-11-23-front-v13/",
+    "chore(peach-rig): package verified peach thirteen release",
+    0
+  ]
+]
