@@ -16,7 +16,7 @@ exec(Path('matte.py').read_text());decontaminate(body,im)
 layers=[]; textures=[]; params=['Head tilt','Breath','Hair sway','Ear flick','Blink','Tail sweep','L ends','R ends','Tail curl','L arm','R arm','L wrist','R wrist','Fringe','Cheeks','Gaze X','Gaze Y','Coat','Pocket lift','Ribbon flick','Head yaw','Head pitch']
 def clip(x):return min(1,max(0,x))
 def delta(name,x,y,part):
- if name in ('Head tilt','Head yaw','Head pitch'):return head_delta(name,x,y,'Face paint' if part in ('Brows L','Brows R','Mouth aperture') else part)
+ if name in ('Head tilt','Head yaw','Head pitch'):return head_delta(name,x,y,part)
  if part.startswith(('Fringe','Cheek')):
   if name=='Fringe' and part.startswith('Fringe'):
    k=clip((y-111)/96)**1.7;return (k*{'Fringe L':-3.6,'Fringe R':4.1,'Fringe center':2.2}[part],-1.5*k)
@@ -84,7 +84,6 @@ for y in range(248,270):
   wt=clip((270-y)/12)
   body[y,x]=np.round(body[y,x]*(1-wt)+np.array([*im[y,x],round(a[y,x]*255)])*wt)
 exec(Path('gesture.py').read_text());arms=gesture_parts();clean_coat();exec(Path("hem_art.py").read_text());garb=hem_plates(garments());head,roots=separate_head();exec(Path("collar_paint.py").read_text());paint_collar();exec(Path("ownership.py").read_text());under,hair=new_parts(head);exec(Path("fringe_ink.py").read_text());hair=refine_fringe(hair);exec(Path("face_art.py").read_text());under,eyesOut=refine_face(under,split_eyes(eyes));Image.fromarray(body).save('plate.png')
-exec(Path('expression_art.py').read_text());under=expression_parts(under);hair=expression_clean_hair(hair)
 for q in hem_returns():add(*q)
 add('Front silhouette',body,(0,0,573,1024),list(range(0,573,16))+[573],list(range(0,1024,16))+[1024])
 exec(Path("material.py").read_text())
@@ -93,11 +92,7 @@ for q in arms:add(*q)
 for side in range(2):
  for kind in ['Under','Wisp','Main']:add(*refine_material(strand(side,kind)))
 for q in roots:add(*q)
-for q in under:
- add(*q)
- if q[0]==EXPR_MOUTH:
-  n,pts,mesh=layers[-1];pts=[mouth_point(x,y,0,0) for x,y in pts]
-  mesh['verts']=[v for x,y in pts for v in (x-338,y-513)];layers[-1]=(n,pts,mesh)
+for q in under:add(*q)
 for e in eyesOut:add(*e)
 for q in hair:add(*q)
 tf=dict(trans=[0,0,0],rot=[0,0,0],scale=[1,1])
@@ -139,7 +134,7 @@ for i,(n,pts,mesh) in enumerate(layers):
    continue
   elif name=='Head yaw':
    ks=[-1,-.5,0,.5,1];p['axis_points'][0]=[0,.25,.5,.75,1]
-   values=[[[turn_key(x,y,'Face paint' if n in EXPR_OWNERS else n,s) for x,y in pts]] for s in ks]
+   values=[[[turn_key(x,y,n,s) for x,y in pts]] for s in ks]
    if all(dx==0 and dy==0 for dx,dy in values[-1][0]):continue
   else:
    d=[[round(float(t),4) for t in delta(name,x,y,n)] for x,y in pts]
@@ -147,11 +142,10 @@ for i,(n,pts,mesh) in enumerate(layers):
    ks=[0,.96,.99,1] if name=='Blink' else [-1,0,1];values=[[[[s*x,s*y] for x,y in d]] for s in ks]
   p['bindings'].append(dict(node=i+2,param_name='deform',values=values,isSet=[[True] for s in ks],interpolate_mode='Linear'))
 # Head roll belongs to exactly one joint; there is no weight ramp along the hair.
-expression_bind(root,pp,layers)
 pivot=node(700,'Head pivot','Node',0);pivot['transform']=dict(trans=[-12,-253,0],rot=[0,0,0],scale=[1,1])
 pivot['children']=[]
 for nd in root['children'][:]:
- if nd['name'].startswith(('L lock','R lock','L nape','R nape','Ear ','Rear bob','Scalp','Face paint','Brows','Mouth aperture','Eye ','Fringe','Cheek','Outer')):
+ if nd['name'].startswith(('L lock','R lock','L nape','R nape','Ear ','Rear bob','Scalp','Face paint','Brows','Eye ','Fringe','Cheek','Outer')):
   root['children'].remove(nd);pivot['children'].append(nd)
   v=nd['mesh']['verts'];nd['mesh']['verts']=[x+(12 if i%2==0 else 253) for i,x in enumerate(v)]
 root['children'].append(pivot)
@@ -164,4 +158,4 @@ exec(Path('lift_route.py').read_text())
 j=dict(meta=dict(name='Peach / Front study',version='1.0.0',rigger='marko-bot',preservePixels=False,thumbnailId=4294967295),physics=dict(pixelsPerMeter=1000,gravity=9.8),nodes=root,param=[p for p in pp if p['name'] not in ('L wrist','R wrist')],automation=[])
 pack=lambda n:struct.pack('>I',n)
 raw=json.dumps(j,separators=(',',':')).encode();inp=b'TRNSRTS\0'+pack(len(raw))+raw+b'TEX_SECT'+pack(len(textures))+b''.join(pack(len(t))+b'\0'+t for t in textures)
-Path('peach.inp').write_bytes(inp); Path('preview.html').write_text(Path('template.html').read_text().replace('EXPRESSION_SCRIPT',Path('expression_ui.js').read_text()).replace('PAYLOAD_HERE',base64.b64encode(gzip.compress(inp,mtime=0)).decode()))
+Path('peach.inp').write_bytes(inp); Path('preview.html').write_text(Path('template.html').read_text().replace('PAYLOAD_HERE',base64.b64encode(gzip.compress(inp,mtime=0)).decode()))
