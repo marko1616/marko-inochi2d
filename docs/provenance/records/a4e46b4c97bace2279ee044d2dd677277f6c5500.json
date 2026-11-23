@@ -1,0 +1,12 @@
+{
+  "original": "a4e46b4c97bace2279ee044d2dd677277f6c5500",
+  "subject": "fix(peach-rig): decouple neck and repair exposed hair and garment seams",
+  "source_directory": "peach-rig/2026-11-23-front-v3p1/",
+  "files": {
+    "historical-player/preview.html": [
+      "peach-rig/2026-11-23-front-v3p1/preview.html",
+      "d61e2d97b0b6527b67fc5ad2ca76feb360e900560b23dbab737f7e67a4a8da85"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
