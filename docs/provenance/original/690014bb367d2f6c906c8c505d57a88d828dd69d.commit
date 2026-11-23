@@ -1,0 +1,13 @@
+tree 34bd163a5428f93ce557b39ae04a723f0a709e7d
+parent 46d89813067129e7c6da77bff138a45b4cf9e907
+author marko-bot <marko-bot@marko1616.com> 1795445013 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795445013 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawRRFQAKCRASxDLkXAmJ
+ GWVSAP9B5UE9mze7SCqW8VqO/BvvEtsHijenAGzwoSsc+598hgD6Al8VrzlHc3CU
+ IuTq405EdDtAZl4MLEuB+FuZo4sGeQg=
+ =fHV4
+ -----END PGP SIGNATURE-----
+
+chore(peach-rig): package verified peach twelve release
