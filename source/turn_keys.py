@@ -34,3 +34,16 @@ def turn_key(x,y,n,s):
  else:
   dx=-7.7-.017*u;dy=-.3
  return (round(sign*t*dx,4),round(t*dy,4))
+
+def ear_project(side,x,y,axis,key):
+ # Plane of an outward-facing pinna, based at the skull socket. Lift the
+ # material plane to 3-D once, rotate rigidly, then project. All material
+ # points share the same orthographic basis; there are no facial skin weights.
+ bx,by=(264,119) if side=='Ear L' else (391,119)
+ u,v=x-bx,y-by
+ z=(.30 if side=='Ear L' else -.30)*u-.20*v
+ if axis=='Head yaw':
+  a=math.radians(21)*key
+  return [round((math.cos(a)-1)*u+math.sin(a)*z,5),0.]
+ a=math.radians(12)*key
+ return [0.,round((math.cos(a)-1)*v+math.sin(a)*z,5)]

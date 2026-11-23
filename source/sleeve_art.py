@@ -64,32 +64,9 @@ def _weave_side(right):
  def sp(n,img,step=7):
   Y,X=np.where(img[:,:,3]>0);x1=max(0,X.min()-1);x2=min(img.shape[1],X.max()+2);y1=max(0,Y.min()-1);y2=min(img.shape[0],Y.max()+2)
   bb=(int(box[0]+x1),int(box[1]+y1),int(x2-x1),int(y2-y1));return sprite(n,img[y1:y2,x1:x2].copy(),bb,1+math.ceil(bb[2]/step),1+math.ceil(bb[3]/step))
- # The sleeve is a pair of overlapping paintings. Both panels are rigid in
- # their own bone frame even across the elbow vicinity: there is no single
- # lattice that can fold inside out. Rounded *hidden* extensions rotate past
- # one another as the elbow flexes. The contact seam follows the pre-painted
- # fold/changing materials rather than a cut across a horizontal scan line.
- U=(colx+.5-248)*_gc+(yy+.5-336)*_gs
- S=-(colx+.5-248)*_gs+(yy+.5-336)*_gc
- du=U-_GUEL;ds=S-_GEL
- # A pair of asymmetric elliptical returns. Ends are completely buried at
- # rest; under flexion their crescent silhouettes read as compressed cloth.
- fap=np.clip(1.2*(37.-np.hypot(du*.98,np.maximum(-ds,0.)*1.04))+.5,0,1)
- uap=np.clip(1.25*(35.1-np.hypot(du*np.where(du>0,.895,.953),np.maximum(ds,0.)*1.085))+.5,0,1)
- fap=np.where(ds>=0,1.,fap);uap=np.where(ds<=0,1.,uap)
- up=sleeve.copy();fl=sleeve.copy()
- up[:,:,3]=np.rint(up[:,:,3]*uap).astype('uint8')
- fl[:,:,3]=np.rint(fl[:,:,3]*fap).astype('uint8')
- # Underpaint the return on the upper panel where the sleeve rolls over
- # itself. A darker outer fleck and two tapered highlights are only exposed
- # when the forearm lifts. Neutral donor colours remain above them.
- t0=np.clip(ds/19.,0,1)*fap
- fade=np.exp(-((ds-14.-.31*du)/5.)**2)*t0
- shade=up[:,:,:3].astype(float)
- shade-=fade[:,:,None]*np.array([13.,15.,14.])
- up[:,:,:3]=np.clip(np.rint(shade),0,255).astype('uint8')
- return sp(name+'Sleeve',up),sp(name+'Fore sleeve',fl),sp(name+'yoke',ym,9)
-
+ # Keep the contrast panel intact across the elbow. There is only one fabric
+ # surface and one UV chart for this sleeve, not two overlapping opaque caps.
+ return sp(name+'Sleeve',sleeve,5),sp(name+'yoke',ym,9)
 def elbow_pleat_opacity(arm):
  t=min(1.,max(0.,(arm-.16)/.70));return t*t*(3.-2.*t)
 def _elbow_pleat(fore):

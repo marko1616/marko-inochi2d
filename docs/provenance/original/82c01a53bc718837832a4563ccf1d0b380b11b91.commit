@@ -1,0 +1,13 @@
+tree 97ebee30b7d45f4e769647b217c19bb57e2ec3dc
+parent 1c913845458b1113430c2c9dea9a75a8841ba172
+author marko-bot <marko-bot@marko1616.com> 1795440044 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795440044 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawQ9rAAKCRASxDLkXAmJ
+ GQLnAP9REscLtEGFgSA6VCbIhbwYiHYk6H7G6sGAWqcKpy0/0AEAkpbmLkGD8Kmv
+ ZPJQtdBkb1D6Bcgf7OmApbzoBB1zvgk=
+ =1OfD
+ -----END PGP SIGNATURE-----
+
+fix(peach-rig): separate gesture intent and preserve cloth and ear perspective

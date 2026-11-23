@@ -18,8 +18,14 @@ def _g_integrate(theta,k,length):
 _GSH=28.; _GEL=122.; _GUEL=10.0
 @lru_cache(maxsize=256)
 def _gbones(lev,right):
- upper=_gbeta+lev*((.145 if right else .33) if lev>=0 else .10)
- fore=upper+lev*((.34 if right else 2.085) if lev>=0 else .115)
+ if lev<0:
+  # Both sides share a true relaxed horizontal extension, not a mirrored wave.
+  # Actual shoulder--elbow and elbow--wrist offsets include +-u at the joint.
+  upper=_gbeta+(-lev)*(1.67-_gbeta)
+  fore=_gbeta+(-lev)*(1.48-_gbeta)
+ else:
+  upper=_gbeta+lev*(.145 if right else .615)
+  fore=upper+lev*(.34 if right else 1.76)
  su,cu=math.sin(upper),math.cos(upper);sf,cf=math.sin(fore),math.cos(fore)
  sx,sy=248.-_GSH*_gs,336.+_GSH*_gc
  ex=sx-(_GEL-_GSH)*su+_GUEL*cu
@@ -29,6 +35,30 @@ def _gpoint(u,s,lev,right,lower):
  sx,sy,ex,ey,su,cu,sf,cf,upper,fore=_gbones(lev,right)
  if lower:return (ex+(u-_GUEL)*cf-(s-_GEL)*sf,ey+(u-_GUEL)*sf+(s-_GEL)*cf,fore)
  return (sx+u*cu-(s-_GSH)*su,sy+u*su+(s-_GSH)*cu,upper)
+def _fabric_point(u,s,lev,right):
+ # One continuous strip of fabric around a true two-link chain. On each
+ # longitudinal fibre the two offset bone axes intersect at the ellipse
+ # miter. A quadratic fillet there rounds the outside and compresses the
+ # inside without ever swapping the ivory and navy sides of the sleeve.
+ _,_,ex,ey,sa,ca,sb,cb,ta,tb=_gbones(lev,right)
+ # The wide underarm gusset compresses into the inside of the bend.
+ # Without this, the bunched flat neutral forearm projects past the cuff
+ # as a spike when folded. Keep this correction away from the cuff seat.
+ if u < -17. and lev>0. and not right:
+  k=min(1.,max(0.,(s-76.)/58.));k=k*k*(3.-2.*k)
+  u=-17.+(u+17.)*(1.-.76*k*lev*lev)
+ offset=u-_GUEL; along=s-_GEL
+ m=math.tan((tb-ta)*.5)*offset
+ # Bound the hidden miter excursion *before* rounding the corner, including
+ # transparent mesh margins. Positive derivative along every material lane.
+ L=max(12.+.48*m,15.-2.*m)
+ if along<=-L:return _gpoint(u,s,lev,right,False)
+ if along>=L:return _gpoint(u,s,lev,right,True)
+ v=(along+L)/(2.*L);w=1.-v
+ mx=ex+offset*ca-m*sa;my=ey+offset*sa+m*ca
+ # Equivalent to a quadratic Bezier with its control at (mx,my).
+ left=w*w*(L+m);rightDist=v*v*(L+m)
+ return mx+left*sa-rightDist*sb,my-left*ca+rightDist*cb,ta+(tb-ta)*v
 def _gframe(s,lev,right):
  return _gpoint(0.,s,lev,right,s>=_GEL)
 def gesture_delta(n,x,y,arm,wrist):
@@ -54,8 +84,10 @@ def gesture_delta(n,x,y,arm,wrist):
   da=wrist*(.103+.08*max(0.,arm)*(not right))
   if not right and arm>=.625:da-=.065*arm
   t+=da;outx=xp-(s-234.)*math.sin(t)+u*math.cos(t);outy=yp+(s-234.)*math.cos(t)+u*math.sin(t)
+ elif n.endswith(('Sleeve','Elbow pleat')):
+  outx,outy,t=_fabric_point(u,s,arm,right)
  else:
-  outx,outy,t=_gpoint(u,s,arm,right,n.endswith(('Fore sleeve','Cuff','Elbow pleat')))
+  outx,outy,t=_gpoint(u,s,arm,right,n.endswith('Cuff'))
  if right:outx=649-outx
  return [round(outx-x,4),round(outy-y,4)]
 _gdefs="""<defs>
@@ -117,5 +149,5 @@ def _gglove(kind,right):
 exec(Path('sleeve_art.py').read_text())
 exec(Path('hand_art.py').read_text())
 def gesture_parts():
- ls,lf,ly=_weave_side(False);rs,rf,ry=_weave_side(True)
- return [*_left_hand_parts(),ls,lf,_elbow_pleat(lf),_gcuff(False),_gglove('relax',True),rs,rf,_gcuff(True),ly,ry]
+ ls,ly=_weave_side(False);rs,ry=_weave_side(True)
+ return [*_left_hand_parts(),*_right_hand_parts(),ls,_elbow_pleat(ls),_gcuff(False),rs,_gcuff(True),ly,ry]

@@ -25,6 +25,7 @@ def delta(name,x,y,part):
  if part.endswith(' iris'):
   if name=='Gaze X':return (4.7,0)
   if name=='Gaze Y':return (0,2.8)
+ if part in ('L hem return','R hem return'):part=part[0]+' hem'
  if part in ('L hem','R hem','Pocket','Ribbon','Ring'):
   k=clip((y-447)/202)**1.55
   if name=='Coat':return ((-1 if part=='L hem' else 1)*10*k,-2.5*k)
@@ -83,6 +84,7 @@ for y in range(248,270):
   wt=clip((270-y)/12)
   body[y,x]=np.round(body[y,x]*(1-wt)+np.array([*im[y,x],round(a[y,x]*255)])*wt)
 exec(Path('gesture.py').read_text());arms=gesture_parts();clean_coat();exec(Path("hem_art.py").read_text());garb=hem_plates(garments());head,roots=separate_head();exec(Path("collar_paint.py").read_text());paint_collar();exec(Path("ownership.py").read_text());under,hair=new_parts(head);exec(Path("fringe_ink.py").read_text());hair=refine_fringe(hair);exec(Path("face_art.py").read_text());under,eyesOut=refine_face(under,split_eyes(eyes));Image.fromarray(body).save('plate.png')
+for q in hem_returns():add(*q)
 add('Front silhouette',body,(0,0,573,1024),list(range(0,573,16))+[573],list(range(0,1024,16))+[1024])
 exec(Path("material.py").read_text())
 for q in garb:add(*refine_material(q))
@@ -108,7 +110,7 @@ for i,(n,pts,mesh) in enumerate(layers):
    # This applies in INP as well as HTML; the lid artwork remains visible.
    p['bindings'].append(dict(node=i+2,param_name='opacity',values=[[1],[1],[1],[0]],isSet=[[True]]*4,interpolate_mode='Nearest'))
   if n in ('Ear L','Ear R') and name in ('Head yaw','Head pitch','Breath'):
-   # One anchor per ear. Never store a face deformation grid on a rigid ear.
+   # Independent skull socket + locally projected rigid pinna.
    x,y=(264,119) if n=='Ear L' else (391,119)
    ks=[-1,-.5,0,.5,1] if name=='Head yaw' else [-1,0,1]
    if name=='Head yaw':
@@ -116,12 +118,14 @@ for i,(n,pts,mesh) in enumerate(layers):
     ds=[turn_key(x,y,'Outer L' if n=='Ear L' else 'Outer R',s) for s in ks]
    else:
     dx,dy=delta(name,x,y,'Scalp');ds=[(s*dx,s*dy) for s in ks]
+   if name!='Breath':
+    p['bindings'].append(dict(node=i+2,param_name='deform',values=[[[ear_project(n,xx,yy,name,s) for xx,yy in pts]] for s in ks],isSet=[[True] for s in ks],interpolate_mode='Linear'))
    for dim,field in enumerate(('transform.t.x','transform.t.y')):
     p['bindings'].append(dict(node=i+2,param_name=field,values=[[round(float(d[dim]),5)] for d in ds],isSet=[[True] for s in ks],interpolate_mode='Linear'))
    continue
   if n in gesture_hand_names:continue
   if n in gesture_names and name==side+' arm':
-   ks=[-1,-.5]+[i/16 for i in range(17)]
+   ks=[i/16 for i in range(-16,17)]
    p.update(is_vec2=True,min=[-1,-1],max=[1,1],axis_points=[[(s+1)/2 for s in ks],[0,.5,1]])
    values=[[[[round(float(d),4) for d in gesture_delta(n,x,y,ak,wk)] for x,y in pts] for wk in (-1,0,1)] for ak in ks]
    p['bindings'].append(dict(node=i+2,param_name='deform',values=values,isSet=[[True]*3 for s in ks],interpolate_mode='Linear'))
