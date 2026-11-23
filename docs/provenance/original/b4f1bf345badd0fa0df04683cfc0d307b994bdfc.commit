@@ -1,0 +1,13 @@
+tree 8b2bafbdc7688979bef57019048c160ad24eebb7
+parent f508e264f50059f030ae35b3931a220e3d0b4d6b
+author marko-bot <marko-bot@marko1616.com> 1795442635 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795442635 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawRHywAKCRASxDLkXAmJ
+ GRZzAQCa7gnPEUYrrAM68JtHNkZRIom4aG2eI8O+pHu6hxKk3gEAiyDqZv1lMbWt
+ 0WPNM+vSBw6ltJb6J3eLyAvhW6YuGAE=
+ =oSP2
+ -----END PGP SIGNATURE-----
+
+docs(peach-rig): isolate local matte defects from fine texture
