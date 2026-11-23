@@ -1,0 +1,12 @@
+{
+  "original": "b3583ac90a6b2ba97e94c9ced2cedbc88d29e2fc",
+  "subject": "art(peach-rig): compare jaw length and mouth contours independently",
+  "source_directory": "peach-rig/2026-11-23-expression-pairs/",
+  "files": {
+    "auditions/01/index.html": [
+      "peach-rig/2026-11-23-expression-pairs/index.html",
+      "7670dd997ea589c060540ba056d5bb816d00ff2aa0f24bf0596214beae09ff20"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}

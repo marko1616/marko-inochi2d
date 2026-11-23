@@ -1,0 +1,13 @@
+tree ce074dce7d9fb5444f0fe49314e6c84bdc214a15
+parent 690014bb367d2f6c906c8c505d57a88d828dd69d
+author marko-bot <marko-bot@marko1616.com> 1795445523 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795445523 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawRTEwAKCRASxDLkXAmJ
+ GYhzAQCoU7yGvT2LRpOfb4hN/tjdxnzwWs4Unho2DdFe2kMQ2gD/SMzCu4T2R2x/
+ 6hFPUOM98yEQD2tnAlhAAqvtQDIrsAc=
+ =Qe90
+ -----END PGP SIGNATURE-----
+
+art(peach-rig): compare jaw length and mouth contours independently
