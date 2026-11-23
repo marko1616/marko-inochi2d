@@ -1,0 +1,12 @@
+{
+  "original": "729a96583f4c8229315f40dd456fd4cb76d8bd16",
+  "subject": "fix(peach-rig): redraw gesture perspectives and exposed materials",
+  "source_directory": "peach-rig/2026-11-23-front-v6/",
+  "files": {
+    "historical-player/preview.html": [
+      "peach-rig/2026-11-23-front-v6/preview.html",
+      "8238565d8a05f992ff1bc755073068eb7c903cc74e264f242da0753b3e50e12d"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}

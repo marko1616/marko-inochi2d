@@ -1,0 +1,13 @@
+tree 11c9a4617d01769deed7b945e9f9cbd266d0677f
+parent 2a79e79c2139fc42932e3c84151be1343d68569e
+author marko-bot <marko-bot@marko1616.com> 1795436380 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795436380 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawQvXAAKCRASxDLkXAmJ
+ GYC0AQDDscJttxYAnkmzsDDl1e+SFGuhdB0TmcB16umqCP3s3wEAsXyij/JliQZx
+ /I83mZYgOR9kZfoSY8cq37bZLl4rHAo=
+ =NyAb
+ -----END PGP SIGNATURE-----
+
+fix(peach-rig): redraw gesture perspectives and exposed materials
