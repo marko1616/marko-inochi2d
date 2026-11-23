@@ -1,0 +1,13 @@
+tree 51e7e1012f8ba76f92763f8f9b570f22a85a00ec
+parent fd7baab8fadde98701b9989b85285d8ed76bb6e4
+author marko-bot <marko-bot@marko1616.com> 1795439293 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795439293 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawQ6vQAKCRASxDLkXAmJ
+ GZd0AP46cayMibjYZbmQSwJs2sQ2c4FwfpmSmmDLjlFxD8YHOQD5Af4nHF2TmElP
+ 1UKWMkvACCDZXXtXOfPuoG7E5MphFwk=
+ =4py6
+ -----END PGP SIGNATURE-----
+
+feat(peach-rig): articulate continuous hand poses and fix occlusion

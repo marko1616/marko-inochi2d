@@ -64,4 +64,45 @@ def _weave_side(right):
  def sp(n,img,step=7):
   Y,X=np.where(img[:,:,3]>0);x1=max(0,X.min()-1);x2=min(img.shape[1],X.max()+2);y1=max(0,Y.min()-1);y2=min(img.shape[0],Y.max()+2)
   bb=(int(box[0]+x1),int(box[1]+y1),int(x2-x1),int(y2-y1));return sprite(n,img[y1:y2,x1:x2].copy(),bb,1+math.ceil(bb[2]/step),1+math.ceil(bb[3]/step))
- return sp(name+'Sleeve',sleeve),sp(name+'yoke',ym,9)
+ # The sleeve is a pair of overlapping paintings. Both panels are rigid in
+ # their own bone frame even across the elbow vicinity: there is no single
+ # lattice that can fold inside out. Rounded *hidden* extensions rotate past
+ # one another as the elbow flexes. The contact seam follows the pre-painted
+ # fold/changing materials rather than a cut across a horizontal scan line.
+ U=(colx+.5-248)*_gc+(yy+.5-336)*_gs
+ S=-(colx+.5-248)*_gs+(yy+.5-336)*_gc
+ du=U-_GUEL;ds=S-_GEL
+ # A pair of asymmetric elliptical returns. Ends are completely buried at
+ # rest; under flexion their crescent silhouettes read as compressed cloth.
+ fap=np.clip(1.2*(37.-np.hypot(du*.98,np.maximum(-ds,0.)*1.04))+.5,0,1)
+ uap=np.clip(1.25*(35.1-np.hypot(du*np.where(du>0,.895,.953),np.maximum(ds,0.)*1.085))+.5,0,1)
+ fap=np.where(ds>=0,1.,fap);uap=np.where(ds<=0,1.,uap)
+ up=sleeve.copy();fl=sleeve.copy()
+ up[:,:,3]=np.rint(up[:,:,3]*uap).astype('uint8')
+ fl[:,:,3]=np.rint(fl[:,:,3]*fap).astype('uint8')
+ # Underpaint the return on the upper panel where the sleeve rolls over
+ # itself. A darker outer fleck and two tapered highlights are only exposed
+ # when the forearm lifts. Neutral donor colours remain above them.
+ t0=np.clip(ds/19.,0,1)*fap
+ fade=np.exp(-((ds-14.-.31*du)/5.)**2)*t0
+ shade=up[:,:,:3].astype(float)
+ shade-=fade[:,:,None]*np.array([13.,15.,14.])
+ up[:,:,:3]=np.clip(np.rint(shade),0,255).astype('uint8')
+ return sp(name+'Sleeve',up),sp(name+'Fore sleeve',fl),sp(name+'yoke',ym,9)
+
+def elbow_pleat_opacity(arm):
+ t=min(1.,max(0.,(arm-.16)/.70));return t*t*(3.-2.*t)
+def _elbow_pleat(fore):
+ # A separate projected inner-elbow crease; no single line is baked on the
+ # unfolded sleeve. Two shallow fans close toward inside elbow and taper
+ # before meeting the contrast-colour panel, lit from the original near side.
+ d=path('M-26.4 124.2 C-22.6 126.3 -16.1 130.1 -11.8 133.3 Q-7.9 136.7 -3.9 142.2 C-10.5 136.6 -15.9 135.6 -20 132.9 Q-24.9 129.9 -26.4 124.2 Z','#d9bbb1')
+ d+=path('M-26.1 125.1 C-21.3 130.7 -12 134.1 -6.6 140.1 C-14.5 134.3 -18.8 133.9 -22.6 131 Z','#ecd1bf')
+ d+=path('M-26 136.4 Q-21.7 138.9 -18.1 143.1 Q-14.7 147.1 -12.5 152.3 C-16.5 146.9 -20.4 145.0 -22.1 142.1 Z','#dfbeb1')
+ d+=path('M-25.9 137.3 Q-18.2 142.9 -15.5 148.8 Q-20.0 143.7 -25.9 137.3 Z','#f7dec9')
+ q=_gsprite('L Elbow pleat',d,False,4)
+ # Mask exactly to foreground fabric; if its arm direction changes there is
+ # still no free-floating or broken crease along the silhouette.
+ n,im,box,xs,ys=q;_,fi,fb,_,_=fore
+ j,k=box[0]-fb[0],box[1]-fb[1]; im[:,:,3]=np.minimum(im[:,:,3],fi[k:k+im.shape[0],j:j+im.shape[1],3])
+ return q

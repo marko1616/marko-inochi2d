@@ -4,7 +4,7 @@
 from functools import lru_cache
 _gbeta=.515
 _gc=math.cos(_gbeta);_gs=math.sin(_gbeta)
-gesture_names={'L Sleeve','R Sleeve','L Cuff','R Cuff','L Glove','R Glove','L Edge glove','L Palm glove'}
+gesture_names={'L Elbow pleat','L Fore sleeve','R Fore sleeve','L Sleeve','R Sleeve','L Cuff','R Cuff','L Glove','R Glove','L Edge glove','L Palm glove'}
 _gvariants=('L Glove','L Edge glove','L Palm glove')
 def gesture_opacity(n,arm):
  if n not in _gvariants:return 1.
@@ -12,23 +12,25 @@ def gesture_opacity(n,arm):
 def _g_integrate(theta,k,length):
  if abs(k)<1e-9:return (-math.sin(theta)*length,math.cos(theta)*length)
  return ((math.cos(theta+k*length)-math.cos(theta))/k,(math.sin(theta+k*length)-math.sin(theta))/k)
-@lru_cache(maxsize=200000)
+# FK construction in the approved painting's material coordinates. Distances
+# here are source pixels. Elbow is offset to the actual centre of the wide sleeve,
+# not to the centre of a blank rectangular texture.
+_GSH=28.; _GEL=122.; _GUEL=10.0
+@lru_cache(maxsize=256)
+def _gbones(lev,right):
+ upper=_gbeta+lev*((.145 if right else .33) if lev>=0 else .10)
+ fore=upper+lev*((.34 if right else 2.085) if lev>=0 else .115)
+ su,cu=math.sin(upper),math.cos(upper);sf,cf=math.sin(fore),math.cos(fore)
+ sx,sy=248.-_GSH*_gs,336.+_GSH*_gc
+ ex=sx-(_GEL-_GSH)*su+_GUEL*cu
+ ey=sy+(_GEL-_GSH)*cu+_GUEL*su
+ return sx,sy,ex,ey,su,cu,sf,cf,upper,fore
+def _gpoint(u,s,lev,right,lower):
+ sx,sy,ex,ey,su,cu,sf,cf,upper,fore=_gbones(lev,right)
+ if lower:return (ex+(u-_GUEL)*cf-(s-_GEL)*sf,ey+(u-_GUEL)*sf+(s-_GEL)*cf,fore)
+ return (sx+u*cu-(s-_GSH)*su,sy+u*su+(s-_GSH)*cu,upper)
 def _gframe(s,lev,right):
- # A clothoid-like three-piece elbow. Curvature is finite; the centreline
- # length of the sleeve never changes. Cuff always perpendicular to forearm.
- if right:a=_gbeta+lev*(.16 if lev>0 else .10);b=a+lev*(.36 if lev>0 else .13)
- else:
-  q=max(0.,lev)
-  a=_gbeta+(.27 if lev>=0 else .095)*lev
-  b=_gbeta+(2.47*q if lev>=0 else .18*lev)
- t=_gbeta;x=248.;y=336.
- if s<=0:return x-math.sin(t)*s,y+math.cos(t)*s,t
- for stop,start,dest in [(41.,0.,_gbeta),(72.,41.,a),(167.,72.,b),(600.,167.,b)]:
-  ln=stop-start;dist=min(ln,max(0.,s-start));k=(dest-t)/ln
-  dx,dy=_g_integrate(t,k,dist);x+=dx;y+=dy
-  t+=k*dist
-  if s<=stop:break
- return x,y,t
+ return _gpoint(0.,s,lev,right,s>=_GEL)
 def gesture_delta(n,x,y,arm,wrist):
  if n not in gesture_names:return [0.,0.]
  right=n.startswith('R ')
@@ -53,7 +55,7 @@ def gesture_delta(n,x,y,arm,wrist):
   if not right and arm>=.625:da-=.065*arm
   t+=da;outx=xp-(s-234.)*math.sin(t)+u*math.cos(t);outy=yp+(s-234.)*math.cos(t)+u*math.sin(t)
  else:
-  xp,yp,t=_gframe(s,arm,right);outx=xp+u*math.cos(t);outy=yp+u*math.sin(t)
+  outx,outy,t=_gpoint(u,s,arm,right,n.endswith(('Fore sleeve','Cuff','Elbow pleat')))
  if right:outx=649-outx
  return [round(outx-x,4),round(outy-y,4)]
 _gdefs="""<defs>
@@ -113,6 +115,7 @@ def _gglove(kind,right):
  return _gsprite(('R ' if right else 'L ')+{'relax':'Glove','edge':'Edge glove','palm':'Palm glove'}[kind],ink,right,4)
 # v7 layering: actual jacket yoke over the sleeve (art in neutral coordinates).
 exec(Path('sleeve_art.py').read_text())
+exec(Path('hand_art.py').read_text())
 def gesture_parts():
- ls,ly=_weave_side(False);rs,ry=_weave_side(True)
- return [_gglove('relax',False),_gglove('edge',False),_gglove('palm',False),ls,_gcuff(False),_gglove('relax',True),rs,_gcuff(True),ly,ry]
+ ls,lf,ly=_weave_side(False);rs,rf,ry=_weave_side(True)
+ return [*_left_hand_parts(),ls,lf,_elbow_pleat(lf),_gcuff(False),_gglove('relax',True),rs,rf,_gcuff(True),ly,ry]

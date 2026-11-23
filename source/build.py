@@ -97,19 +97,36 @@ tf=dict(trans=[0,0,0],rot=[0,0,0],scale=[1,1])
 def node(i,n,t,z):return dict(uuid=i,name=n,type=t,enabled=True,zsort=z,transform=tf,lockToRoot=False)
 root=node(1,'Root','Node',0);root['children']=[];pp=[]
 for i,p in enumerate(params):
- one=p=='Blink';pp.append(dict(uuid=100+i,name=p,is_vec2=False,min=[0 if one else -1,0],max=[1,1],defaults=[0,0],axis_points=[[0,1] if one else [0,.5,1],[0]],bindings=[]))
+ one=p=='Blink';pp.append(dict(uuid=100+i,name=p,is_vec2=False,min=[0 if one else -1,0],max=[1,1],defaults=[0,0],axis_points=[[0,.96,.99,1] if one else [0,.5,1],[0]],bindings=[]))
 for i,(n,pts,mesh) in enumerate(layers):
  nd=node(i+2,n,'Part',-i);nd.update(mesh=mesh,textures=[i],blend_mode='Normal',tint=[1,1,1],screenTint=[0,0,0],mask_threshold=.5,opacity=1);root['children'].append(nd)
  for p in pp:
   name=p['name']; side=n[:1]; isarm=n[2:] in ('Sleeve','Cuff','Glove') and name==side+' arm'; iswrist=n[2:]=='Glove' and name==side+' wrist'
   if n.endswith(' iris'):nd['masks']=[dict(source=i+1,mode='Mask')]
+  if name=='Blink' and (n.endswith(' iris') or n.endswith(' white')):
+   # At full closure, no part of the eye aperture is a legal light source.
+   # This applies in INP as well as HTML; the lid artwork remains visible.
+   p['bindings'].append(dict(node=i+2,param_name='opacity',values=[[1],[1],[1],[0]],isSet=[[True]]*4,interpolate_mode='Nearest'))
+  if n in ('Ear L','Ear R') and name in ('Head yaw','Head pitch','Breath'):
+   # One anchor per ear. Never store a face deformation grid on a rigid ear.
+   x,y=(264,119) if n=='Ear L' else (391,119)
+   ks=[-1,-.5,0,.5,1] if name=='Head yaw' else [-1,0,1]
+   if name=='Head yaw':
+    p['axis_points'][0]=[0,.25,.5,.75,1]
+    ds=[turn_key(x,y,'Outer L' if n=='Ear L' else 'Outer R',s) for s in ks]
+   else:
+    dx,dy=delta(name,x,y,'Scalp');ds=[(s*dx,s*dy) for s in ks]
+   for dim,field in enumerate(('transform.t.x','transform.t.y')):
+    p['bindings'].append(dict(node=i+2,param_name=field,values=[[round(float(d[dim]),5)] for d in ds],isSet=[[True] for s in ks],interpolate_mode='Linear'))
+   continue
+  if n in gesture_hand_names:continue
   if n in gesture_names and name==side+' arm':
-   ks=[-1,-.5,0,.125,.25,.375,.5,.625,.75,.875,1]
+   ks=[-1,-.5]+[i/16 for i in range(17)]
    p.update(is_vec2=True,min=[-1,-1],max=[1,1],axis_points=[[(s+1)/2 for s in ks],[0,.5,1]])
    values=[[[[round(float(d),4) for d in gesture_delta(n,x,y,ak,wk)] for x,y in pts] for wk in (-1,0,1)] for ak in ks]
    p['bindings'].append(dict(node=i+2,param_name='deform',values=values,isSet=[[True]*3 for s in ks],interpolate_mode='Linear'))
-   if n in ('L Glove','L Edge glove','L Palm glove'):
-    p['bindings'].append(dict(node=i+2,param_name='opacity',values=[[int(gesture_opacity(n,s))]*3 for s in ks],isSet=[[True]*3 for s in ks],interpolate_mode='Nearest'))
+   if n=='L Elbow pleat':
+    p['bindings'].append(dict(node=i+2,param_name='opacity',values=[[round(elbow_pleat_opacity(ak),4)]*3 for ak in ks],isSet=[[True]*3 for a in ks],interpolate_mode='Linear'))
    continue
   elif name=='Head yaw':
    ks=[-1,-.5,0,.5,1];p['axis_points'][0]=[0,.25,.5,.75,1]
@@ -118,7 +135,7 @@ for i,(n,pts,mesh) in enumerate(layers):
   else:
    d=[[round(float(t),4) for t in delta(name,x,y,n)] for x,y in pts]
    if not any(v!=[0,0] for v in d):continue
-   ks=[0,1] if name=='Blink' else [-1,0,1];values=[[[[s*x,s*y] for x,y in d]] for s in ks]
+   ks=[0,.96,.99,1] if name=='Blink' else [-1,0,1];values=[[[[s*x,s*y] for x,y in d]] for s in ks]
   p['bindings'].append(dict(node=i+2,param_name='deform',values=values,isSet=[[True] for s in ks],interpolate_mode='Linear'))
 # Head roll belongs to exactly one joint; there is no weight ramp along the hair.
 pivot=node(700,'Head pivot','Node',0);pivot['transform']=dict(trans=[-12,-253,0],rot=[0,0,0],scale=[1,1])
@@ -129,6 +146,10 @@ for nd in root['children'][:]:
   v=nd['mesh']['verts'];nd['mesh']['verts']=[x+(12 if i%2==0 else 253) for i,x in enumerate(v)]
 root['children'].append(pivot)
 pp[0]['bindings']=[dict(node=700,param_name='transform.r.z',values=[[-.105],[0],[.105]],isSet=[[True],[True],[True]],interpolate_mode='Linear')]
+# Secondary hand surface in wrist-local coordinates: lift, wrist deviation,
+# longitudinal hand turn and fan of the fingers are distinct controls.
+from pathlib import Path
+exec(Path('wrist_rig.py').read_text())
 j=dict(meta=dict(name='Peach / Front study',version='1.0.0',rigger='marko-bot',preservePixels=False,thumbnailId=4294967295),physics=dict(pixelsPerMeter=1000,gravity=9.8),nodes=root,param=[p for p in pp if p['name'] not in ('L wrist','R wrist')],automation=[])
 pack=lambda n:struct.pack('>I',n)
 raw=json.dumps(j,separators=(',',':')).encode();inp=b'TRNSRTS\0'+pack(len(raw))+raw+b'TEX_SECT'+pack(len(textures))+b''.join(pack(len(t))+b'\0'+t for t in textures)

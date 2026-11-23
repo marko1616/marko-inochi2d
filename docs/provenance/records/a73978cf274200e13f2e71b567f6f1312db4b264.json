@@ -1,0 +1,92 @@
+{
+  "original": "a73978cf274200e13f2e71b567f6f1312db4b264",
+  "subject": "feat(peach-rig): articulate continuous hand poses and fix occlusion",
+  "source_directory": "peach-rig/2026-11-23-front-v8/",
+  "files": {
+    "source/atelier.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/atelier.py",
+      "f3bd639cf170a949e2f7f02e4e54fae826ebba9473d9df50bad298a089628dca"
+    ],
+    "source/build.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/build.py",
+      "e791bb3b46d6cc2308cf5dee6e94098cb5d54e1f16b69f04814b6003c58db46f"
+    ],
+    "source/collar_paint.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/collar_paint.py",
+      "0dc8d725a811bb2cf94f356b257b0ccb541bb6d64632a55d1dd59c03cf7a1559"
+    ],
+    "source/crown_paint.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/crown_paint.py",
+      "4e6258764622ca0d0a19f248e37c3cd9eca01c9b3a4ecfa1afeb9b9c9e65b498"
+    ],
+    "source/face_art.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/face_art.py",
+      "124b6c9c3111446b348ec6034ae18309b0c873fccb2cbe6cb8176b77de646559"
+    ],
+    "source/fringe_ink.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/fringe_ink.py",
+      "cbd6f920b6ddc2dfd5b1419c889dbcfe8ff880582a757c89177b6ba1b79ed455"
+    ],
+    "source/gesture.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/gesture.py",
+      "b4d5c7d5854d4ed20fad1f307bf12dd463c9f234cd3d20772131706d26b79d3c"
+    ],
+    "source/hand_art.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/hand_art.py",
+      "0832a33caa98c4a38fb8c4f85b244547210bbeeabec8fb58913b68b7bb6d2990"
+    ],
+    "source/headrig.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/headrig.py",
+      "5f8bbb5a48993f0ffb772be29b822607fa92fa06a79b3002feb799280224b8dd"
+    ],
+    "source/hem_art.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/hem_art.py",
+      "bb5bfb6ed091a0bceea32d8b732b129a3b0407b74e9c591ae8f24a2cee93d197"
+    ],
+    "source/material.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/material.py",
+      "eb169661ba0d0a42d0e0cc6a8d9d3731a30e4d342c3f0d0290542ce4c4a71837"
+    ],
+    "source/matte.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/matte.py",
+      "c69ff5da6bcdcd8e4878fb64f9aeaa8aa6fef7936495a8fc0b7bc0126ac92b5b"
+    ],
+    "source/ownership.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/ownership.py",
+      "2e0965f1dc84756b32b933b54962d1c6502edf0ef5065fb29b6603a8613b4ce0"
+    ],
+    "source/plates.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/plates.py",
+      "f00acb0ef8b8644f82f62f9bf36078e09777529186ad96f466d8f72f5d9d2b32"
+    ],
+    "source/sleeve_art.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/sleeve_art.py",
+      "6cf5528fd05df5bbc7b30636d40fb81bed48a43ef1c3a721a183084090cc14d2"
+    ],
+    "source/turn_keys.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/turn_keys.py",
+      "86f0d1bb082d9923eadc2455ab404c2deb88127a0392239800cfaa9d21c5d13b"
+    ],
+    "source/wrist_rig.py": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/wrist_rig.py",
+      "5b43dfd06c771367fc2ddbe956cbfa4a69fce2619b2b9593d08d4067ec01177b"
+    ],
+    "source/template.html": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/template.html",
+      "a480dcd0730672e6b493c86430f46751f8c20a80db54d9f8db6ee4b96a4cb7a4"
+    ],
+    "source/art/front.png": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/art/front.png",
+      "af705956bc4f57c0262b6448e97ca6f5225e9acfca8eb35b9da241dcf1367482"
+    ],
+    "source/art/tail.png": [
+      "peach-rig/2026-11-23-front-v8/peach08.tar.gz!source/art/tail.png",
+      "4de4aff1d6656a5ca3d43bf10cfd1c3e604331cb2156495d132f4d2a259f55f2"
+    ],
+    "historical-player/preview.html": [
+      "peach-rig/2026-11-23-front-v8/preview.html",
+      "1b953a7a7a15cdddb9a8a75a2ef7d707ec56a3fa78500ba1185f41bf04aa791b"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
