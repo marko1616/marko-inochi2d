@@ -1,0 +1,12 @@
+{
+  "original": "7ac1a0f699c30d43234dd36affa59f7c8f78d79a",
+  "subject": "art(peach-rig): stage eleven timed reactions with living releases",
+  "source_directory": "peach-rig/2026-11-23-expression-pairs-04/",
+  "files": {
+    "auditions/04/index.html": [
+      "peach-rig/2026-11-23-expression-pairs-04/index.html",
+      "370d993eede295e4f9cbefaafbf69f6bea7d33b20519f6071cee2c25bee80537"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
