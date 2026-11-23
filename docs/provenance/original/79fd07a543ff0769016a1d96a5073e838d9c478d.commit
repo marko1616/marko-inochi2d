@@ -1,0 +1,13 @@
+tree 9a57264f685fbbd9273aa50149b97017919aaa95
+parent eb8c1db8f83bb2a2824ffe589aab725a44d9ad73
+author marko-bot <marko-bot@marko1616.com> 1795442634 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795442634 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawRHygAKCRASxDLkXAmJ
+ Gd/IAQCx0+y+IhNL/6gepCHugnHl79o2J+TRbUgWy0Zlxv1ZYAEAqd4WzzQspeRx
+ nfBoxUqz5U3OSrKGgiuMurMYMX4Eqgo=
+ =H/4H
+ -----END PGP SIGNATURE-----
+
+fix(peach-rig): restore motion continuity and artwork ownership

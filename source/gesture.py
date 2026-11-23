@@ -4,7 +4,7 @@
 from functools import lru_cache
 _gbeta=.515
 _gc=math.cos(_gbeta);_gs=math.sin(_gbeta)
-gesture_names={'L Elbow pleat','L Fore sleeve','R Fore sleeve','L Sleeve','R Sleeve','L Cuff','R Cuff','L Glove','R Glove','L Edge glove','L Palm glove'}
+gesture_names={'L Elbow pleat','R Elbow pleat','L Fore sleeve','R Fore sleeve','L Sleeve','R Sleeve','L Cuff','R Cuff','L Glove','R Glove','L Edge glove','L Palm glove'}
 _gvariants=('L Glove','L Edge glove','L Palm glove')
 def gesture_opacity(n,arm):
  if n not in _gvariants:return 1.
@@ -18,14 +18,18 @@ def _g_integrate(theta,k,length):
 _GSH=28.; _GEL=122.; _GUEL=10.0
 @lru_cache(maxsize=256)
 def _gbones(lev,right):
- if lev<0:
+ if lev>8: # supplemental path: interpolate the two bones, not images of hands
+  k=(lev-9)/2
+  upper=1.67+(_gbeta+.615-1.67)*k
+  fore=1.48+(_gbeta+.615+1.76-1.48)*k
+ elif lev<0:
   # Both sides share a true relaxed horizontal extension, not a mirrored wave.
   # Actual shoulder--elbow and elbow--wrist offsets include +-u at the joint.
   upper=_gbeta+(-lev)*(1.67-_gbeta)
   fore=_gbeta+(-lev)*(1.48-_gbeta)
  else:
-  upper=_gbeta+lev*(.145 if right else .615)
-  fore=upper+lev*(.34 if right else 1.76)
+  upper=_gbeta+lev*.615
+  fore=upper+lev*1.76
  su,cu=math.sin(upper),math.cos(upper);sf,cf=math.sin(fore),math.cos(fore)
  sx,sy=248.-_GSH*_gs,336.+_GSH*_gc
  ex=sx-(_GEL-_GSH)*su+_GUEL*cu
@@ -44,9 +48,10 @@ def _fabric_point(u,s,lev,right):
  # The wide underarm gusset compresses into the inside of the bend.
  # Without this, the bunched flat neutral forearm projects past the cuff
  # as a spike when folded. Keep this correction away from the cuff seat.
- if u < -17. and lev>0. and not right:
+ compression=(lev-9)/2 if lev>8 else lev
+ if u < -17. and compression>0.:
   k=min(1.,max(0.,(s-76.)/58.));k=k*k*(3.-2.*k)
-  u=-17.+(u+17.)*(1.-.76*k*lev*lev)
+  u=-17.+(u+17.)*(1.-.76*k*compression*compression)
  offset=u-_GUEL; along=s-_GEL
  m=math.tan((tb-ta)*.5)*offset
  # Bound the hidden miter excursion *before* rounding the corner, including
@@ -150,4 +155,4 @@ exec(Path('sleeve_art.py').read_text())
 exec(Path('hand_art.py').read_text())
 def gesture_parts():
  ls,ly=_weave_side(False);rs,ry=_weave_side(True)
- return [*_left_hand_parts(),*_right_hand_parts(),ls,_elbow_pleat(ls),_gcuff(False),rs,_gcuff(True),ly,ry]
+ return [*_left_hand_parts(),*_right_hand_parts(),ls,_elbow_pleat(ls),_gcuff(False),rs,_elbow_pleat(rs,True),_gcuff(True),ly,ry]

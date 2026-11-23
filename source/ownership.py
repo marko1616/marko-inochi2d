@@ -67,6 +67,31 @@ def new_parts(oldhead):
    overlap=(XX>=r)&(XX<r+4)&(alpha>15);sample=np.maximum(0,np.ceil(r).astype(int)-1)
    ok=overlap&(alpha[YY,sample]>15)
    v[ok,:3]=cap[YY[ok],sample[ok],:3];v[ok,3]=np.minimum(alpha[ok],alpha[YY[ok],sample[ok]])
+  if n=='Outer R':
+   # Reconstruct this hook from the approved front plate: separate_head's
+   # inherited Y=248 crop already lost its tip. The three curve returns are
+   # the main jaw lock, the thin inner strand, and the curled outer strand.
+   silhouette=M('M398 214 L426.5 214 Q439 218 440.6 228.0 C442.5 240.6 435.4 252.5 426.1 253.0 Q421.7 253.1 418.4 248.6 Q423.3 253.0 429.0 248.5 C435.6 243.2 434.8 234.4 428.1 228.6 Q430.2 239.8 423.35 246.4 Q426.9 237.8 424.2 232.8 Q423.0 245.2 415.0 254.6 L408.3 259.3 L399 261 Z')
+   zone=(XX>=414)&(YY>=227)&(YY<=254)&(XX<452)
+   # At the top and lower-left, cross over inside the old solid strand.
+   t=np.clip((YY-227)/2,0,1)*np.clip((XX-414)/2,0,1)
+   t*=np.clip((255-YY)/2,0,1)
+   A=silhouette
+   # Edge pixels in the flattened source are a mix with light paper. Undo
+   # that mix with a nearby inside colour; never set a colour-based cutoff
+   # globally (pale highlights inside the strand are retained).
+   from scipy.ndimage import distance_transform_edt
+   iy,ix=distance_transform_edt(A<.94,return_distances=False,return_indices=True)
+   ink=im[:302].astype(float);bg=np.median(ink[:,463:481],axis=1)[:,None,:]
+   inner=ink[iy,ix];delta=(ink-bg);ref=inner-bg
+   physical=np.clip(np.sum(delta*ref,axis=2)/np.maximum(np.sum(ref*ref,axis=2),1),0,1)
+   # Solid interiors are the real paint. Only the traced antialias borrows
+   # contour pigment and constrains its coverage to available source contrast.
+   ar=np.where(A<.94,np.minimum(A,physical),A)*own
+   edge=np.minimum(1,A/.92)**2
+   mixed=inner*(1-edge[:,:,None])+ink*edge[:,:,None]
+   v[zone,:3]=np.rint(v[zone,:3]*(1-t[zone,None])+mixed[zone]*t[zone,None])
+   v[zone,3]=np.rint(v[zone,3]*(1-t[zone])+255*ar[zone]*t[zone])
   # Tiny separated islands found below the cheek were not strands. Inspect
   # connectivity in this region only, retaining wisps connected to any lock.
   _,cc,st,_=cv2.connectedComponentsWithStats((v[:,:,3]>24).astype('uint8'))

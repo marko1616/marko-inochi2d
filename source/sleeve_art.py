@@ -69,7 +69,7 @@ def _weave_side(right):
  return sp(name+'Sleeve',sleeve,5),sp(name+'yoke',ym,9)
 def elbow_pleat_opacity(arm):
  t=min(1.,max(0.,(arm-.16)/.70));return t*t*(3.-2.*t)
-def _elbow_pleat(fore):
+def _elbow_pleat(fore,right=False):
  # A separate projected inner-elbow crease; no single line is baked on the
  # unfolded sleeve. Two shallow fans close toward inside elbow and taper
  # before meeting the contrast-colour panel, lit from the original near side.
@@ -77,7 +77,7 @@ def _elbow_pleat(fore):
  d+=path('M-26.1 125.1 C-21.3 130.7 -12 134.1 -6.6 140.1 C-14.5 134.3 -18.8 133.9 -22.6 131 Z','#ecd1bf')
  d+=path('M-26 136.4 Q-21.7 138.9 -18.1 143.1 Q-14.7 147.1 -12.5 152.3 C-16.5 146.9 -20.4 145.0 -22.1 142.1 Z','#dfbeb1')
  d+=path('M-25.9 137.3 Q-18.2 142.9 -15.5 148.8 Q-20.0 143.7 -25.9 137.3 Z','#f7dec9')
- q=_gsprite('L Elbow pleat',d,False,4)
+ q=_gsprite(('R' if right else 'L')+' Elbow pleat',d,right,4)
  # Mask exactly to foreground fabric; if its arm direction changes there is
  # still no free-floating or broken crease along the silhouette.
  n,im,box,xs,ys=q;_,fi,fb,_,_=fore

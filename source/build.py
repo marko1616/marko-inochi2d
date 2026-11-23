@@ -129,7 +129,7 @@ for i,(n,pts,mesh) in enumerate(layers):
    p.update(is_vec2=True,min=[-1,-1],max=[1,1],axis_points=[[(s+1)/2 for s in ks],[0,.5,1]])
    values=[[[[round(float(d),4) for d in gesture_delta(n,x,y,ak,wk)] for x,y in pts] for wk in (-1,0,1)] for ak in ks]
    p['bindings'].append(dict(node=i+2,param_name='deform',values=values,isSet=[[True]*3 for s in ks],interpolate_mode='Linear'))
-   if n=='L Elbow pleat':
+   if n.endswith('Elbow pleat'):
     p['bindings'].append(dict(node=i+2,param_name='opacity',values=[[round(elbow_pleat_opacity(ak),4)]*3 for ak in ks],isSet=[[True]*3 for a in ks],interpolate_mode='Linear'))
    continue
   elif name=='Head yaw':
@@ -154,6 +154,7 @@ pp[0]['bindings']=[dict(node=700,param_name='transform.r.z',values=[[-.105],[0],
 # longitudinal hand turn and fan of the fingers are distinct controls.
 from pathlib import Path
 exec(Path('wrist_rig.py').read_text())
+exec(Path('lift_route.py').read_text())
 j=dict(meta=dict(name='Peach / Front study',version='1.0.0',rigger='marko-bot',preservePixels=False,thumbnailId=4294967295),physics=dict(pixelsPerMeter=1000,gravity=9.8),nodes=root,param=[p for p in pp if p['name'] not in ('L wrist','R wrist')],automation=[])
 pack=lambda n:struct.pack('>I',n)
 raw=json.dumps(j,separators=(',',':')).encode();inp=b'TRNSRTS\0'+pack(len(raw))+raw+b'TEX_SECT'+pack(len(textures))+b''.join(pack(len(t))+b'\0'+t for t in textures)

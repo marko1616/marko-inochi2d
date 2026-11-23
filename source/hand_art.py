@@ -23,7 +23,7 @@ def wrist_pose(arm,wrist,right=False):
  # At T the palm lies in the forearm plane; the tiny distal curl is authored
  # on the digits, NOT a kink between cuff and hand.
  ang=t+wrist*(.095+.035*max(0.,arm))
- if arm>0 and not right:
+ if arm>0:
   ang+=.098*_hs((arm-.48)/.52)
  return (649.-xp,yp,-ang) if right else (xp,yp,ang)
 def _digit_curve(k,s):
@@ -101,8 +101,8 @@ def _hand_us(n,u,s,turn,spread):
   # four extended fingers onto one ray. Fade before the existing T keys.
   pocket=_hs(turn/REST_TURN) * _hs((5/12-turn)/(5/12-REST_TURN)) * (1-spread)
   bend=h*h*pocket
-  xn+=bend*{'thumb':-1.8,'index':1.4,'middle':-.8,'ring':-4.2,'pinky':-7.4}[k]
-  sn-=bend*{'thumb':1.0,'index':1.5,'middle':2.4,'ring':5.2,'pinky':7.4}[k]
+  xn+=bend*{'thumb':-1.8,'index':3.8,'middle':.4,'ring':-5.8,'pinky':-10.0}[k]
+  sn-=bend*{'thumb':1.0,'index':2.5,'middle':2.4,'ring':7.0,'pinky':11.0}[k]
  else:
   if k=='body':
    xn=u*math.sqrt(c*c+.125*v*v);sn=s-.9*v*v*_hs((s-237)/27.)

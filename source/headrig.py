@@ -43,5 +43,12 @@ def head_delta(name,x,y,n):
   return (rootwt*xx,rootwt*3.0*u*math.exp(-.8*v*v))
  if name=='Head pitch':
   rel=math.exp(-((x-326)/99)**2-((y-212)/91)**2)
-  return (rootwt*(x-326)*.016*rel,rootwt*(2+7*rel-clip((170-y)/140)*3))
+  # Project a rounded sagittal surface. Brow/forehead approach the camera
+  # before the chin does; the face below the eye recedes towards the neck.
+  # Common continuous field keeps brows, lids, pupils and paint registered.
+  depth=float(np.interp(y,[57,90,124,163,178,189,215,230,244,264,288],
+                          [-9,-4,1,7,10,11,7.4,8.0,4.0,-1.5,-3.5]))
+  side=math.exp(-((x-326)/91)**2)
+  if lock:depth=1.7
+  return (rootwt*(x-326)*.023*rel,rootwt*(1.2+depth*(.28+.72*side)))
  return (0,0)

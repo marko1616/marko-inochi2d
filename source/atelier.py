@@ -117,14 +117,38 @@ def clean_coat():
 def garments():
  shapes=[]; yy,xx=np.indices(body.shape[:2])
  # Paint new navy backing below the detachable pocket; do not copy its old pixels.
- for y in range(487,611):
-  for x in range(367,440):
-   left=368+(y-492)*.025
-   if x<left or body[y,x,3]<128:continue
-   if y<492+.14*(x-368)-2:continue
-   if x>np.interp(y,[487,520,547,585,611],[425,438,437,440,440]):continue
-   col=np.array([65,62,76])+4*math.cos((x-368)*.09)+3*math.sin(y*.033)
-   body[y,x,:3]=col
+ # Complete the coat behind the independent pocket, including the old flap
+ # top, left piping, metal ring and tip of the strap. Interpolate actual wool
+ # pigments vertically from unoccluded rows above and below its silhouette.
+ # The old flap sticks past the side seam: paint COLOR and COVERAGE separately.
+ Y,X=np.indices(body.shape[:2],dtype=float)
+ mx=np.clip(np.rint(X),0,572).astype(int)
+ top=486.0+.22*(X-366);bottom=598+.20*(X-365)
+ # Clean donors: follow the local fall of the fabric instead of borrowing
+ # sleeve, bag leather or the white background to the right.
+ left=np.interp(Y.ravel(),[484,520,557,606,614],[363,363,361,361,363]).reshape(Y.shape)
+ t=np.clip((Y-top)/(bottom-top),0,1)
+ xu=np.minimum(mx,np.maximum(361,416-.035*(Y-487))).astype(int)
+ yu=np.rint(481+.16*(xu-366)).astype(int);yl=np.rint(610+.10*(mx-366)).astype(int)
+ # The lower reference narrows into the waistband. Beyond x=432 that
+ # reference is paper, not wool; do not lift that fringe into the new face.
+ below=im[yl,np.minimum(mx,432)].astype(float);above=im[yu,xu].astype(float)
+ col=above*(1-t[:,:,None])+below*t[:,:,None]
+ # The silhouette crosses actual sleeve, then paper: continue the visible
+ # jacket contour smoothly across the old protruding grey fastening.
+ contour=np.interp(Y.ravel(),[483,496,500,507,520,534,541,552,570,595,608,615],
+                   [430,431.5,432.4,433.2,434.8,436.4,437.2,440.3,445,450,447,442]).reshape(Y.shape)
+ d=contour-X;rim=np.exp(-((d-.25)/1.6)**2)
+ col*=1-.15*rim[:,:,None]
+ # Fill only the pocket outline itself, not the whole strip to its right.
+ # In particular keep the approved exposed lower outer edge and its shading.
+ right=np.interp(Y.ravel(),[482,490,498,508,525,538,545,575,600,610,617],
+                 [382,402,431,444,446,446,444,443.5,444.1,442,439]).reshape(Y.shape)
+ zone=(Y>=top-3)&(Y<bottom+3)&(X>=left-2)&(X<455)
+ w=np.clip((Y-top+3)/4,0,1)*np.clip((bottom+3-Y)/4,0,1)*np.clip((X-left+2)/3,0,1)*np.clip((right+2-X)/3,0,1)
+ keep=body[:,:,3].copy();newa=np.clip(d+.5,0,1)*255
+ body[zone,:3]=np.rint(body[zone,:3]*(1-w[zone,None])+col[zone]*w[zone,None])
+ body[zone,3]=np.rint(keep[zone]*(1-w[zone])+newa[zone]*w[zone])
  # Lower front coat panels: reconstruct the under-shirt, waist and trouser fabric up to each opening.
  for side in range(2):
   inner=np.interp(yy,[421,502,570,637,646],[301,301,301,301,299]) if not side else np.interp(yy,[421,500,571,641,651],[344,343,342,342,343])
