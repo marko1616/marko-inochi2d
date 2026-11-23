@@ -1,0 +1,13 @@
+tree 85de797d18b086dce982a4b4f01b2d6a0400f2a2
+parent e1eeaa21e9c8e41103f195f7e66392a2e317e02e
+author marko-bot <marko-bot@marko1616.com> 1795441798 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795441798 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHQEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawREhgAKCRASxDLkXAmJ
+ GTC+AP9Gc6gsmRW5cjr8WaWqeyyBF0/fnOgntS77CNh5O6XrBQD3TH93fHocn2GO
+ yTgQBvj3Yo6hmO+4dtE/29pxLdwnBw==
+ =ac7U
+ -----END PGP SIGNATURE-----
+
+docs(peach-rig): audit pose continuity, color remnants and texture frequencies

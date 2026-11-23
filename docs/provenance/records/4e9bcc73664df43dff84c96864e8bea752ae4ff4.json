@@ -1,0 +1,32 @@
+{
+  "original": "4e9bcc73664df43dff84c96864e8bea752ae4ff4",
+  "subject": "docs(peach-rig): audit pose continuity, color remnants and texture frequencies",
+  "source_directory": "peach-rig/2026-11-23-v10-independent/",
+  "files": {
+    "docs/studies/v10/frequency/metrics.json": [
+      "peach-rig/2026-11-23-v10-independent/frequency/metrics.json",
+      "8abf19995e20be5b8176a12d55d1b396c677357044232d4607715c964c21b5a9"
+    ],
+    "docs/studies/v10/frequency/tiles.csv": [
+      "peach-rig/2026-11-23-v10-independent/frequency/tiles.csv",
+      "2b9be68a1a5f11e7b6cfaa3842f9175c944b337c5c109c62ae82a5d84c49c0cd"
+    ],
+    "docs/studies/v10/frequency/native-tiles.png": [
+      "peach-rig/2026-11-23-v10-independent/frequency/native-tiles.png",
+      "cdc3bed60bad641f17622c11da70db21d933b8b7426a71c920c6752f85bac8c8"
+    ],
+    "docs/studies/v10/color/pocket-proof.jpg": [
+      "peach-rig/2026-11-23-v10-independent/color/pocket-proof.jpg",
+      "fc0128bb747d072d6e4043262bc2b93c02b4b5dbb4932fcc0f49634dd8e22b3b"
+    ],
+    "docs/studies/v10/color/hair-proof.jpg": [
+      "peach-rig/2026-11-23-v10-independent/color/hair-proof.jpg",
+      "1ffad4951cdd780a5ef5c245e969e01735746683383089e90ca9ff951b4b37ac"
+    ],
+    "docs/studies/v10/motion/repeat-hand.png": [
+      "peach-rig/2026-11-23-v10-independent/motion/repeat-hand.png",
+      "8c10dff3d6c9db823e7212b7ab07b948819a819ac055912f4c030c8d18333736"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
