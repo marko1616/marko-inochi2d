@@ -1,0 +1,12 @@
+{
+  "original": "3ce1f0f5d7a6145a834fa062daaf01c81f3ef2f4",
+  "subject": "art(peach-rig): cross facial layouts with acting rhythms",
+  "source_directory": "peach-rig/2026-11-23-expression-pairs-05/",
+  "files": {
+    "auditions/05/index.html": [
+      "peach-rig/2026-11-23-expression-pairs-05/index.html",
+      "6b13a67e045ad36f42d2b6e418d82eede259eec9ee2a117fed209dc918a02f91"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
