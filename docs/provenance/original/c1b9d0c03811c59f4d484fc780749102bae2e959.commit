@@ -1,0 +1,13 @@
+tree 9d3fcd8fa3c35ffc6df6455193188fb04bb94e27
+parent b3583ac90a6b2ba97e94c9ced2cedbc88d29e2fc
+author marko-bot <marko-bot@marko1616.com> 1795445914 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795445914 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawRUmgAKCRASxDLkXAmJ
+ GcOOAPwJi121Yw1GnjKoS2HDRI+5A6+jMqYRWHwIKbDrErKa9AD/TifcLZYxXAVo
+ 9DLohDDkmLoe2jdOD0JTom4DaPlBJQ8=
+ =II6V
+ -----END PGP SIGNATURE-----
+
+art(peach-rig): compare rounded mouths on the selected face

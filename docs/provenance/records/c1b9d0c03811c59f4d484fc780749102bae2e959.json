@@ -1,0 +1,12 @@
+{
+  "original": "c1b9d0c03811c59f4d484fc780749102bae2e959",
+  "subject": "art(peach-rig): compare rounded mouths on the selected face",
+  "source_directory": "peach-rig/2026-11-23-expression-pairs-02/",
+  "files": {
+    "auditions/02/index.html": [
+      "peach-rig/2026-11-23-expression-pairs-02/index.html",
+      "1ff8060c7370145f897f1b974186338e55cd5225287fc071efcebf016efa718b"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
