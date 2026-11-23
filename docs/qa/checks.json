@@ -1,0 +1,65 @@
+{
+  "controls": 30,
+  "takes": [
+    [
+      26,
+      "motion",
+      "怀疑 · 藏了礼物？"
+    ],
+    [
+      27,
+      "motion",
+      "认出你了"
+    ],
+    [
+      28,
+      "motion",
+      "想反驳，又改口"
+    ],
+    [
+      29,
+      "motion",
+      "听到夸奖"
+    ],
+    [
+      30,
+      "static",
+      "卖个关子 · 定格"
+    ]
+  ],
+  "tests": [
+    {
+      "q": 26,
+      "static": false,
+      "hero": "8f639febda9a4c3a698982b399bae7159809f4f4075e35f41a63caf1ed60dcf9",
+      "exactEnd": true
+    },
+    {
+      "q": 27,
+      "static": false,
+      "hero": "cbf486143bcd08fbc065af37aca2780eea11736a0ed8a67057c6ba4be9270a70",
+      "exactEnd": true
+    },
+    {
+      "q": 28,
+      "static": false,
+      "hero": "78e856d7df1071a75c3dcc55b20c62eb3b2f8c03da61ee8e0047d5c9b3a7cc8a",
+      "exactEnd": true
+    },
+    {
+      "q": 29,
+      "static": false,
+      "hero": "7bec357fdeac6bce2e8b932eb4077cd7bd27b67a95cd810dcfa69aeab201fa26",
+      "exactEnd": true
+    },
+    {
+      "q": 30,
+      "static": true,
+      "hero": "eea9ab16c4b22dd00259cd21c5a68082e960d2e6618142d5d3303732139ac44e",
+      "exactEnd": true
+    }
+  ],
+  "sha256": "19abe1f76f3609ca7b6298ccc4c90db6cddb0d464b89fca441356629b814d3fe",
+  "download": "peach13.inp",
+  "webglErrors": []
+}

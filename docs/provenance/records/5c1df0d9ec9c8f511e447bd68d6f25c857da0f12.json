@@ -1,0 +1,144 @@
+{
+  "original": "5c1df0d9ec9c8f511e447bd68d6f25c857da0f12",
+  "subject": "feat(peach-rig): release curated full-body peach thirteen model",
+  "source_directory": "peach-rig/2026-11-23-front-v13/",
+  "files": {
+    "source/art/ah.svg": [
+      "peach-rig/2026-11-23-front-v13/source/art/ah.svg",
+      "a13d759263f5c538e77b53ea6541eebb4285b3ff6e9367e22e7fe5512ed11030"
+    ],
+    "source/art/front.png": [
+      "peach-rig/2026-11-23-front-v13/source/art/front.png",
+      "af705956bc4f57c0262b6448e97ca6f5225e9acfca8eb35b9da241dcf1367482"
+    ],
+    "source/art/laugh.svg": [
+      "peach-rig/2026-11-23-front-v13/source/art/laugh.svg",
+      "3ea96b659e97f902883b875377642a4760ad0bf06da83951414ce3bb42afc0ef"
+    ],
+    "source/art/tail.png": [
+      "peach-rig/2026-11-23-front-v13/source/art/tail.png",
+      "4de4aff1d6656a5ca3d43bf10cfd1c3e604331cb2156495d132f4d2a259f55f2"
+    ],
+    "source/atelier.py": [
+      "peach-rig/2026-11-23-front-v13/source/atelier.py",
+      "b7b84ba91bf6661834225a9ad82fe0f0f451966fe290238d557b11d6f4b29a7e"
+    ],
+    "source/build.py": [
+      "peach-rig/2026-11-23-front-v13/source/build.py",
+      "d1e1bf970f8f2a8688f1f165e70aa6cda5831a00cdfb93d954152703383d6ec2"
+    ],
+    "source/collar_paint.py": [
+      "peach-rig/2026-11-23-front-v13/source/collar_paint.py",
+      "0dc8d725a811bb2cf94f356b257b0ccb541bb6d64632a55d1dd59c03cf7a1559"
+    ],
+    "source/crown_paint.py": [
+      "peach-rig/2026-11-23-front-v13/source/crown_paint.py",
+      "4e6258764622ca0d0a19f248e37c3cd9eca01c9b3a4ecfa1afeb9b9c9e65b498"
+    ],
+    "source/expression_art.py": [
+      "peach-rig/2026-11-23-front-v13/source/expression_art.py",
+      "f1cf4cb44caf032a389097a8d6bab26b3ce5c7dc7dadd91e6e1dbe1fb7e92db1"
+    ],
+    "source/expression_ui.js": [
+      "peach-rig/2026-11-23-front-v13/source/expression_ui.js",
+      "0cba96e2587fdc056eab4d46aae5989d164003d1063416ca0dcf9543afd894aa"
+    ],
+    "source/face_art.py": [
+      "peach-rig/2026-11-23-front-v13/source/face_art.py",
+      "124b6c9c3111446b348ec6034ae18309b0c873fccb2cbe6cb8176b77de646559"
+    ],
+    "source/fringe_ink.py": [
+      "peach-rig/2026-11-23-front-v13/source/fringe_ink.py",
+      "cbd6f920b6ddc2dfd5b1419c889dbcfe8ff880582a757c89177b6ba1b79ed455"
+    ],
+    "source/gesture.py": [
+      "peach-rig/2026-11-23-front-v13/source/gesture.py",
+      "39fc1baea1be924584562a0d89c554fb9ca696be5f3ed87efeadd64ff9fd5a6c"
+    ],
+    "source/hand_art.py": [
+      "peach-rig/2026-11-23-front-v13/source/hand_art.py",
+      "ea2533a07928d58dcdb6cb33f3584aeb67d0954892a46d5db2583ae4a06f6ca5"
+    ],
+    "source/headrig.py": [
+      "peach-rig/2026-11-23-front-v13/source/headrig.py",
+      "0adb8e99059ab47c382e002e31816d941fb38b3b41007ea8226598b7447781d1"
+    ],
+    "source/hem_art.py": [
+      "peach-rig/2026-11-23-front-v13/source/hem_art.py",
+      "007c23eac737632869e23da05da899410f912cd1deea9ff919dfd45cef244fee"
+    ],
+    "source/lift_route.py": [
+      "peach-rig/2026-11-23-front-v13/source/lift_route.py",
+      "65395443ab1311e86aab28fe44955de13de3c371dbbc6b1b4839420466505643"
+    ],
+    "source/lip_mesh.py": [
+      "peach-rig/2026-11-23-front-v13/source/lip_mesh.py",
+      "95fc433858b0a0e6e5a98034a148f82beb84b1f3063dc8057927635fc4199793"
+    ],
+    "source/material.py": [
+      "peach-rig/2026-11-23-front-v13/source/material.py",
+      "eb169661ba0d0a42d0e0cc6a8d9d3731a30e4d342c3f0d0290542ce4c4a71837"
+    ],
+    "source/matte.py": [
+      "peach-rig/2026-11-23-front-v13/source/matte.py",
+      "c69ff5da6bcdcd8e4878fb64f9aeaa8aa6fef7936495a8fc0b7bc0126ac92b5b"
+    ],
+    "source/ownership.py": [
+      "peach-rig/2026-11-23-front-v13/source/ownership.py",
+      "833313e561e56754c19c82cbdfac3f89ca2385290a2bb4b7fa000343154c008c"
+    ],
+    "source/plates.py": [
+      "peach-rig/2026-11-23-front-v13/source/plates.py",
+      "f00acb0ef8b8644f82f62f9bf36078e09777529186ad96f466d8f72f5d9d2b32"
+    ],
+    "source/sleeve_art.py": [
+      "peach-rig/2026-11-23-front-v13/source/sleeve_art.py",
+      "277518f9fc884a5f7c683d05558f193cd7c915de140ee7862f7c45a4adb2572a"
+    ],
+    "source/template.html": [
+      "peach-rig/2026-11-23-front-v13/source/template.html",
+      "a5fa09380d460b6418c6aab7646447799ea78699cb85457bdedb0e676242dfe9"
+    ],
+    "source/trouser_inseams.svg": [
+      "peach-rig/2026-11-23-front-v13/source/trouser_inseams.svg",
+      "01dd73df1edfe7b0962ed0669241dbf539fc6f9ccb59f3fefc6a9fca4e8b3f58"
+    ],
+    "source/trouser_paint.py": [
+      "peach-rig/2026-11-23-front-v13/source/trouser_paint.py",
+      "fbb813f272b09765930219584405b0c9fd261f4faa6ff2484642400049761d6c"
+    ],
+    "source/turn_keys.py": [
+      "peach-rig/2026-11-23-front-v13/source/turn_keys.py",
+      "9f902cb4b65831aaeb1f161e40eacfaaaf71eb81c24c4840dc237c585137d917"
+    ],
+    "source/wrist_rig.py": [
+      "peach-rig/2026-11-23-front-v13/source/wrist_rig.py",
+      "dd0355e0ec05da6953027a2317e8c358e247cbbfcfa96ec6188dba1602571134"
+    ],
+    "docs/qa/model-poses.jpg": [
+      "peach-rig/2026-11-23-front-v13/qa/model-poses.jpg",
+      "76a1c1a56525579c66dc0e859a370f6af019d32d8f5c81267ff130998e7e28cc"
+    ],
+    "docs/qa/mouth-sweep.jpg": [
+      "peach-rig/2026-11-23-front-v13/qa/mouth-sweep.jpg",
+      "e2e36468438480c45ab0c37c80fbea9e770504f379bb8e4d211627bf79e89670"
+    ],
+    "docs/qa/selected-vs-model.jpg": [
+      "peach-rig/2026-11-23-front-v13/qa/selected-vs-model.jpg",
+      "730697903fc0a743edd4e16646d57bccf8fac63d81c2e035b4a7ce890455fb3a"
+    ],
+    "docs/qa/head-mesh.json": [
+      "peach-rig/2026-11-23-front-v13/qa/head-mesh.json",
+      "41470c5ec1610f759e8db3295486368a318c99faa2d3abdeb42046bd4e346440"
+    ],
+    "docs/qa/native.json": [
+      "peach-rig/2026-11-23-front-v13/qa/native.json",
+      "d8241e40fbbdc6f163b1b6227d367c4bf8529202c0b0ae36a88f9ba1a605a0b7"
+    ],
+    "docs/qa/checks.json": [
+      "peach-rig/2026-11-23-front-v13/qa/checks.json",
+      "08c65683ea6b7dc821bb5ca75d5667f4164b3cb0b1da41c561a2e6608178d381"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="320" viewBox="-45 -40 90 80"><defs>
+ <clipPath id="edge"><path d="M -26 -6 C -27 -13 -20 -16 -12 -16 C -3 -16 5 -15 14 -17 C 22 -19 27 -17 27 -10 C 27 2 17 14 4 16 C -10 18 -24 7 -26 -6 Z"/></clipPath>
+ <linearGradient id="c" x1="0" y1="0" x2=".11" y2="1"><stop stop-color="#a9676e"/><stop offset=".51" stop-color="#cc8285"/><stop offset="1" stop-color="#e5a19b"/></linearGradient>
+ <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6a09e"/><stop offset="1" stop-color="#eeb1a6"/></linearGradient></defs>
+ <path d="M -26 -6 C -27 -13 -20 -16 -12 -16 C -3 -16 5 -15 14 -17 C 22 -19 27 -17 27 -10 C 27 2 17 14 4 16 C -10 18 -24 7 -26 -6 Z" fill="url(#c)"/><g clip-path="url(#edge)"><path d="M -36 24 C -18 7 -10 5 2 6 C 17 6 29 8 34 16 L 35 30 -38 30 Z" fill="url(#t)"/></g>
+ <path d="M -26 -6 C -27 -13 -20 -16 -12 -16 C -3 -16 5 -15 14 -17 C 22 -19 27 -17 27 -10 C 27 2 17 14 4 16 C -10 18 -24 7 -26 -6 Z" fill="none" stroke="#aa7273" stroke-opacity=".48" stroke-width=".65"/></svg>

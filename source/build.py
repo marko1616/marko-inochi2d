@@ -98,8 +98,7 @@ for q in roots:add(*q)
 for q in under:
  add(*q)
  if q[0]==EXPR_MOUTH:
-  n,pts,mesh=layers[-1];pts=[mouth_point(x,y,0,0) for x,y in pts]
-  mesh['verts']=[v for x,y in pts for v in (x-338,y-513)];layers[-1]=(n,pts,mesh)
+  n,pts,mesh=layers[-1];layers[-1]=(n,set_mouth_mesh(mesh),mesh)
 for e in eyesOut:add(*e)
 for q in hair:add(*q)
 tf=dict(trans=[0,0,0],rot=[0,0,0],scale=[1,1])
@@ -158,6 +157,18 @@ for nd in root['children'][:]:
  if nd['name'].startswith(('L lock','R lock','L nape','R nape','Ear ','Rear bob','Scalp','Face paint','Brows','Mouth aperture','Eye ','Fringe','Cheek','Outer')):
   root['children'].remove(nd);pivot['children'].append(nd)
   v=nd['mesh']['verts'];nd['mesh']['verts']=[x+(12 if i%2==0 else 253) for i,x in enumerate(v)]
+# Projected jaw from the selected study-6. Apply AFTER attaching local
+# vertices to the pivot, matching the audition; brow/iris and ear placement
+# remain byte-identical to v12. No new deformer can stretch the face at pitch.
+for nd in pivot['children']:
+ n=nd['name']
+ if n.startswith(('Ear ','Eye ','Brows')):continue
+ vs=nd['mesh']['verts']
+ for i in range(0,len(vs),2):
+  x,y=vs[i]+326,vs[i+1]+260
+  smooth=lambda t: clip(t)**2*(3-2*clip(t))
+  weight=math.exp(-((x-326)/77)**4)*smooth((y-220)/40)*(1-smooth((y-273)/24))
+  vs[i+1]+=6*(.4 if n.startswith('Mouth aperture') else weight)
 root['children'].append(pivot)
 pp[0]['bindings']=[dict(node=700,param_name='transform.r.z',values=[[-.105],[0],[.105]],isSet=[[True],[True],[True]],interpolate_mode='Linear')]
 # Secondary hand surface in wrist-local coordinates: lift, wrist deviation,
@@ -165,7 +176,7 @@ pp[0]['bindings']=[dict(node=700,param_name='transform.r.z',values=[[-.105],[0],
 from pathlib import Path
 exec(Path('wrist_rig.py').read_text())
 exec(Path('lift_route.py').read_text())
-j=dict(meta=dict(name='Peach / Front study',version='1.0.0',rigger='marko-bot',preservePixels=False,thumbnailId=4294967295),physics=dict(pixelsPerMeter=1000,gravity=9.8),nodes=root,param=[p for p in pp if p['name'] not in ('L wrist','R wrist')],automation=[])
+j=dict(meta=dict(name='Peach 13 / Front',version='1.0.0',rigger='marko-bot',preservePixels=False,thumbnailId=4294967295),physics=dict(pixelsPerMeter=1000,gravity=9.8),nodes=root,param=[p for p in pp if p['name'] not in ('L wrist','R wrist')],automation=[])
 pack=lambda n:struct.pack('>I',n)
 raw=json.dumps(j,separators=(',',':')).encode();inp=b'TRNSRTS\0'+pack(len(raw))+raw+b'TEX_SECT'+pack(len(textures))+b''.join(pack(len(t))+b'\0'+t for t in textures)
 Path('peach.inp').write_bytes(inp); Path('preview.html').write_text(Path('template.html').read_text().replace('EXPRESSION_SCRIPT',Path('expression_ui.js').read_text()).replace('PAYLOAD_HERE',base64.b64encode(gzip.compress(inp,mtime=0)).decode()))

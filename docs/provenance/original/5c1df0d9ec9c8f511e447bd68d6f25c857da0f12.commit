@@ -1,0 +1,13 @@
+tree 0f94afde246fde4eba166c5282c9320c54e60240
+parent c517137c09a3b9e63e0def46da83d9a363fc95ba
+author marko-bot <marko-bot@marko1616.com> 1795448841 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795448841 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawRgCQAKCRASxDLkXAmJ
+ GQTzAQCL8bpDBv6zful4YSVvFuK/y8I3WvkCFlmxkNS5sUqIAgD8CtF3L2jnnUkx
+ J/wAYOqBIx0kUcjsTVxLsEyPPqOGKA4=
+ =PTkV
+ -----END PGP SIGNATURE-----
+
+feat(peach-rig): release curated full-body peach thirteen model
