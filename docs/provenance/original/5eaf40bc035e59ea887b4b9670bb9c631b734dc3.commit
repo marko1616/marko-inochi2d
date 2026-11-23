@@ -1,0 +1,13 @@
+tree 44bd9c49f024b8d3648290ac7e746ce3a0dd0e93
+parent e6d7cf8a12812ccdefc3fcef337e2061ed152637
+author marko-bot <marko-bot@marko1616.com> 1795440630 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795440630 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawQ/9gAKCRASxDLkXAmJ
+ GfNmAQCKe12UOSMFKk/zZX8CZphmpTEG9pd7sAPl7IlogpbYZAD/d5kiWCfMjPS7
+ sIvGp489yUMKsc7UpAmp9XDOc+NYmQk=
+ =EJm7
+ -----END PGP SIGNATURE-----
+
+fix(peach-rig): relax both resting gloves to an oblique pose

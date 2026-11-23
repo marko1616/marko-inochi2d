@@ -14,10 +14,9 @@ _finger={'pinky':(-11.2,254.2, 1.1,29.7,7.25,5.65),
          'thumb':(10.7,240.4,15.0,25.6,10.6,7.05)}
 def _hs(t):
  t=min(1.,max(0.,t));return t*t*(3.-2.*t)
-def default_hand_trace(arm):
- # Plain arm lift is not a wave. The horizontal branches approach a loosely
- # closed, edge-on hand; the performance alone deliberately turns the palm out.
- q=_hs(abs(arm));return ((.48 if arm<0 else .44)*q,(.08 if arm<0 else .10)*q)
+# Oblique resting glove, neither a flat dorsal view nor a paper-thin profile.
+# Native rest key and linked browser motion share this model-owned value.
+REST_TURN=.32
 def wrist_pose(arm,wrist,right=False):
  xp,yp,t=_gframe(234.,arm,right)
  # Small ulnar/radial deviation only. No automatic outward flick on lift.
@@ -97,6 +96,13 @@ def _hand_us(n,u,s,turn,spread):
   dep+=relax*(.16*h+.84*h*h)*(1.-.42*spread)
   xn=x*c+v*dep+(u-axis)*(1.-(.16 if k=='thumb' else .10)*v*v)
   sn=s+extend*spread*h+v*v*h*({'thumb':-6.7,'index':-1.2,'middle':-2.2,'ring':-3.2,'pinky':-4.4}[k])
+  # In the relaxed three-quarter view the far knuckles sit behind the near
+  # ones. Let the last two phalanges curl progressively instead of projecting
+  # four extended fingers onto one ray. Fade before the existing T keys.
+  pocket=_hs(turn/REST_TURN) * _hs((5/12-turn)/(5/12-REST_TURN)) * (1-spread)
+  bend=h*h*pocket
+  xn+=bend*{'thumb':-1.8,'index':1.4,'middle':-.8,'ring':-4.2,'pinky':-7.4}[k]
+  sn-=bend*{'thumb':1.0,'index':1.5,'middle':2.4,'ring':5.2,'pinky':7.4}[k]
  else:
   if k=='body':
    xn=u*math.sqrt(c*c+.125*v*v);sn=s-.9*v*v*_hs((s-237)/27.)

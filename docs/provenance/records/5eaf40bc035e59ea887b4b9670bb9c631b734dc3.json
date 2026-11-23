@@ -1,0 +1,92 @@
+{
+  "original": "5eaf40bc035e59ea887b4b9670bb9c631b734dc3",
+  "subject": "fix(peach-rig): relax both resting gloves to an oblique pose",
+  "source_directory": "peach-rig/2026-11-23-front-v10/",
+  "files": {
+    "source/art/front.png": [
+      "peach-rig/2026-11-23-front-v10/source/art/front.png",
+      "af705956bc4f57c0262b6448e97ca6f5225e9acfca8eb35b9da241dcf1367482"
+    ],
+    "source/art/tail.png": [
+      "peach-rig/2026-11-23-front-v10/source/art/tail.png",
+      "4de4aff1d6656a5ca3d43bf10cfd1c3e604331cb2156495d132f4d2a259f55f2"
+    ],
+    "source/atelier.py": [
+      "peach-rig/2026-11-23-front-v10/source/atelier.py",
+      "f3bd639cf170a949e2f7f02e4e54fae826ebba9473d9df50bad298a089628dca"
+    ],
+    "source/build.py": [
+      "peach-rig/2026-11-23-front-v10/source/build.py",
+      "70287aee57150adc90278486776dd6f29d27374e7a55d7c8b54e5ae881e1a37c"
+    ],
+    "source/collar_paint.py": [
+      "peach-rig/2026-11-23-front-v10/source/collar_paint.py",
+      "0dc8d725a811bb2cf94f356b257b0ccb541bb6d64632a55d1dd59c03cf7a1559"
+    ],
+    "source/crown_paint.py": [
+      "peach-rig/2026-11-23-front-v10/source/crown_paint.py",
+      "4e6258764622ca0d0a19f248e37c3cd9eca01c9b3a4ecfa1afeb9b9c9e65b498"
+    ],
+    "source/face_art.py": [
+      "peach-rig/2026-11-23-front-v10/source/face_art.py",
+      "124b6c9c3111446b348ec6034ae18309b0c873fccb2cbe6cb8176b77de646559"
+    ],
+    "source/fringe_ink.py": [
+      "peach-rig/2026-11-23-front-v10/source/fringe_ink.py",
+      "cbd6f920b6ddc2dfd5b1419c889dbcfe8ff880582a757c89177b6ba1b79ed455"
+    ],
+    "source/gesture.py": [
+      "peach-rig/2026-11-23-front-v10/source/gesture.py",
+      "be4cef71e0dd8bfd2a68feb5f5465dfed0021057b815d49f3c36670ac8a89db3"
+    ],
+    "source/hand_art.py": [
+      "peach-rig/2026-11-23-front-v10/source/hand_art.py",
+      "fb3d16897b2cd372677364323515d9d98afe716bc706c62f41eebafc3bc90e6e"
+    ],
+    "source/headrig.py": [
+      "peach-rig/2026-11-23-front-v10/source/headrig.py",
+      "5f8bbb5a48993f0ffb772be29b822607fa92fa06a79b3002feb799280224b8dd"
+    ],
+    "source/hem_art.py": [
+      "peach-rig/2026-11-23-front-v10/source/hem_art.py",
+      "007c23eac737632869e23da05da899410f912cd1deea9ff919dfd45cef244fee"
+    ],
+    "source/material.py": [
+      "peach-rig/2026-11-23-front-v10/source/material.py",
+      "eb169661ba0d0a42d0e0cc6a8d9d3731a30e4d342c3f0d0290542ce4c4a71837"
+    ],
+    "source/matte.py": [
+      "peach-rig/2026-11-23-front-v10/source/matte.py",
+      "c69ff5da6bcdcd8e4878fb64f9aeaa8aa6fef7936495a8fc0b7bc0126ac92b5b"
+    ],
+    "source/ownership.py": [
+      "peach-rig/2026-11-23-front-v10/source/ownership.py",
+      "2e0965f1dc84756b32b933b54962d1c6502edf0ef5065fb29b6603a8613b4ce0"
+    ],
+    "source/plates.py": [
+      "peach-rig/2026-11-23-front-v10/source/plates.py",
+      "f00acb0ef8b8644f82f62f9bf36078e09777529186ad96f466d8f72f5d9d2b32"
+    ],
+    "source/sleeve_art.py": [
+      "peach-rig/2026-11-23-front-v10/source/sleeve_art.py",
+      "68be811aeba09be8e883b103900c94bd5229c1a4cb60b60a871d4fd337793156"
+    ],
+    "source/template.html": [
+      "peach-rig/2026-11-23-front-v10/source/template.html",
+      "beb4e791bedce3fb997959a29854a6778d6ab4ad0acde1fe81634728f160830c"
+    ],
+    "source/turn_keys.py": [
+      "peach-rig/2026-11-23-front-v10/source/turn_keys.py",
+      "7e98faafbb89d7a65bda56ea355ce84e381d3f10c56e7b193eacc876ee52c5a1"
+    ],
+    "source/wrist_rig.py": [
+      "peach-rig/2026-11-23-front-v10/source/wrist_rig.py",
+      "dd0355e0ec05da6953027a2317e8c358e247cbbfcfa96ec6188dba1602571134"
+    ],
+    "historical-player/preview.html": [
+      "peach-rig/2026-11-23-front-v10/preview.html",
+      "be3c7204d3ea38a0a4742cf62f747f41fc4d1570acd9b04785f5cda2cb71453c"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
