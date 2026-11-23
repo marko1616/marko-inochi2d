@@ -1,0 +1,9 @@
+/.peach-runtime/
+/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.peach-build-*/
+/source/preview.html
+/source/*.inp
+/source/plate.png

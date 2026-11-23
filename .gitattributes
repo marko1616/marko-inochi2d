@@ -1,0 +1,8 @@
+* -text
+*.py text eol=lf
+*.md text eol=lf
+*.cjs text eol=lf
+*.lock text eol=lf
+# Do not rewrite line endings inside signed original payloads or historical players.
+*.commit -text
+*.html -text
