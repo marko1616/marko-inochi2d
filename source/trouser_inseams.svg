@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="282" viewBox="206 605 232 282">
+<!-- Peach: rect coordinates are in the original front illustration's pixel space.
+     Two separate paintings, not a mirrored swatch. The integration matte clips
+     each to its own trouser leg (+ protects linework, cuffs, coat and gaps). -->
+<defs>
+ <filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".74"/></filter>
+ <filter id="plane" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.0"/></filter>
+ <filter id="lostEdge" x="-20%" y="-30%" width="150%" height="170%"><feGaussianBlur stdDeviation="1.6"/></filter>
+ <linearGradient id="left" x1="0" y1="0" x2="1" y2=".25" gradientUnits="objectBoundingBox"><stop stop-color="#dfbab0"/><stop offset=".48" stop-color="#dbb5ab"/><stop offset=".76" stop-color="#d1aaa1"/><stop offset="1" stop-color="#b6938d"/></linearGradient>
+ <linearGradient id="right" x1=".04" y1=".2" x2="1" y2="0"><stop stop-color="#b9958e"/><stop offset=".32" stop-color="#d6b0a6"/><stop offset=".7" stop-color="#dfb9ae"/><stop offset="1" stop-color="#dbb5ab"/></linearGradient>
+ <linearGradient id="Lhang" gradientUnits="userSpaceOnUse" x1="288" y1="690" x2="317" y2="695"><stop stop-color="#d7b1a8"/><stop offset=".36" stop-color="#cba59e"/><stop offset=".75" stop-color="#b28e89"/><stop offset="1" stop-color="#9b7875"/></linearGradient>
+ <linearGradient id="Rhang" gradientUnits="userSpaceOnUse" x1="326" y1="695" x2="355" y2="701"><stop stop-color="#9c7977"/><stop offset=".45" stop-color="#b38e89"/><stop offset=".82" stop-color="#c6a099"/><stop offset="1" stop-color="#d6afa6"/></linearGradient>
+ <linearGradient id="turn" x1=".8" y1="0" x2=".25" y2="1"><stop stop-color="#c8a199"/><stop offset=".45" stop-color="#c69e96"/><stop offset=".85" stop-color="#a78580"/><stop offset="1" stop-color="#997a76"/></linearGradient>
+ <linearGradient id="turnR" x1=".22" y1=".05" x2=".76" y2="1"><stop stop-color="#c39c94"/><stop offset=".53" stop-color="#be978f"/><stop offset=".86" stop-color="#ab847f"/><stop offset="1" stop-color="#987875"/></linearGradient>
+ <linearGradient id="rim" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#e4c1b7"/><stop offset=".65" stop-color="#dcb7ac"/><stop offset="1" stop-color="#caa59b"/></linearGradient>
+ <linearGradient id="rimR" x1=".83" y1="0" x2=".2" y2="1"><stop stop-color="#e5c0b5"/><stop offset=".52" stop-color="#dfb8ad"/><stop offset="1" stop-color="#caa49a"/></linearGradient>
+ <linearGradient id="deep" x1=".15" y1=".05" x2=".8" y2="1"><stop stop-color="#b5948e"/><stop offset=".63" stop-color="#9f7e79"/><stop offset="1" stop-color="#856966"/></linearGradient>
+ <linearGradient id="deepR" x1=".93" y1="0" x2=".12" y2="1"><stop stop-color="#bd9b92"/><stop offset=".62" stop-color="#a07e79"/><stop offset="1" stop-color="#886d68"/></linearGradient>
+ <clipPath id="l"><rect x="206" y="605" width="116" height="282"/></clipPath>
+ <clipPath id="r"><rect x="322" y="605" width="116" height="282"/></clipPath>
+</defs>
+<g clip-path="url(#l)" filter="url(#brush)">
+ <!-- Long, quiet planes falling from the lap, folding around left knee. -->
+ <path fill="url(#left)" d="M245 605H326V887H245Z"/>
+ <path fill="url(#Lhang)" d="M300 605H328V754Q316 757 303 780Q300 766 297 749C291 724 286 704 288 692C290 673 292 654 292 633Z"/>
+ <path fill="#ddb6aa" opacity=".64" d="M301 618C301 644 293 673 292 693Q291 712 296 730C293 705 295 683 299 663Q304 639 302 620Z"/>
+ <path fill="#e6c2b6" opacity=".54" d="M285 666Q281 693 285 713Q288 722 291 729Q286 708 286 692Z"/>
+ <path fill="#a07f7a" opacity=".63" d="M320 618Q314 650 311 675Q307 698 308 705Q310 698 313 681Q315 650 322 636Z"/>
+ <!-- The receding inner knee is a thin hem-side valley, not a solid triangle. -->
+ <path fill="url(#turn)" d="M314 711Q309 730 304 737Q301 742 302 750Q303 760 303 771Q307 756 313 749L321 746Z"/>
+ <path fill="#e2bdb1" opacity=".41" d="M309 729C305 737 300 741 300 748C300 755 302 761 302 768Q301 754 302 747Q305 739 309 734Z"/>
+ <!-- A diagonal fold feeds the inner seam from the broad front at mid calf. -->
+ <path fill="url(#turn)" filter="url(#plane)" d="M263 786C272 787 283 791 291 798Q301 806 308 808Q313 810 316 806L317 841L302 839C300 831 292 821 286 814C276 801 275 795 263 786Z"/>
+ <path fill="url(#rim)" opacity=".50" filter="url(#lostEdge)" d="M264 779C284 787 300 800 308 802Q312 804 315 802L313 809Q305 813 297 805C286 792 276 787 264 779Z"/>
+ <path fill="#e1bbae" opacity=".32" d="M283 790Q289 793 295 798Q298 801 300 801Q298 802 294 799Z"/>
+ <path fill="url(#deep)" opacity=".49" filter="url(#lostEdge)" d="M299 818Q306 821 310 817L314 812L314 824Q307 828 303 824Z"/>
+ <path fill="#cfa69a" opacity=".29" d="M303 831Q299 824 293 817Q302 830 301 837L304 840Z"/>
+ <!-- lower spill reconnects to the existing pooled cuff fold -->
+ <path fill="url(#rim)" d="M262 830Q275 835 285 841Q294 849 306 848L313 858L279 866Q292 852 279 843Z"/>
+</g>
+<g clip-path="url(#r)" filter="url(#brush)">
+ <path fill="url(#right)" d="M316 605H404V887H316Z"/>
+ <path fill="url(#Rhang)" d="M316 605H352Q360 651 359 672Q357 693 350 714Q344 738 339 768Q333 747 320 742Z"/>
+ <path fill="#dfb9ae" opacity=".68" d="M354 627Q360 660 356 679Q353 698 345 718Q355 688 355 662Q355 646 353 634Z"/>
+ <path fill="#e5bfb3" opacity=".48" d="M363 669Q363 692 356 714Q358 700 360 691Z"/>
+ <path fill="#9b7b77" opacity=".63" d="M324 622Q325 642 331 670Q334 681 336 698Q334 679 331 668Q328 650 328 623Z"/>
+ <path fill="url(#turnR)" d="M326 714Q330 731 338 739Q342 742 342 748C342 753 338 766 337 774Q331 751 325 750Z"/>
+ <path fill="#e2bbad" opacity=".39" d="M332 731Q345 744 344 750Q344 757 339 767C343 754 344 748 340 743Z"/>
+ <!-- The other leg carries its own, shallower crease; no doubled arrows. -->
+ <path fill="url(#turnR)" filter="url(#plane)" d="M390 778Q376 785 365 794Q347 809 330 811L326 834L340 842Q345 826 360 811Q377 791 390 778Z"/>
+ <path fill="url(#rimR)" opacity=".57" filter="url(#lostEdge)" d="M387 776Q375 781 364 790L347 801C342 804 336 803 331 800L329 807Q335 813 347 808Q354 804 365 794Q377 783 387 776Z"/>
+ <path fill="#e5bdaf" opacity=".26" d="M375 785Q364 792 355 799Q348 805 339 806Q349 804 357 797Z"/>
+ <path fill="url(#deepR)" opacity=".59" filter="url(#lostEdge)" d="M346 817Q340 822 335 821Q331 821 330 817L330 826Q337 829 342 823Z"/>
+ <path fill="#cda498" opacity=".68" d="M340 835Q342 823 354 813Q344 825 344 834Z"/>
+ <path fill="url(#rimR)" d="M386 827Q374 833 361 841Q351 848 338 845L335 854L363 863Q354 852 369 840Z"/>
+</g>
+</svg>

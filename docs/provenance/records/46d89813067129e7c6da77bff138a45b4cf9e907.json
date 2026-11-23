@@ -1,0 +1,108 @@
+{
+  "original": "46d89813067129e7c6da77bff138a45b4cf9e907",
+  "subject": "feat(peach-rig): stage compact face turns and repaint inner folds",
+  "source_directory": "peach-rig/2026-11-23-front-v12/",
+  "files": {
+    "source/art/front.png": [
+      "peach-rig/2026-11-23-front-v12/source/art/front.png",
+      "af705956bc4f57c0262b6448e97ca6f5225e9acfca8eb35b9da241dcf1367482"
+    ],
+    "source/art/tail.png": [
+      "peach-rig/2026-11-23-front-v12/source/art/tail.png",
+      "4de4aff1d6656a5ca3d43bf10cfd1c3e604331cb2156495d132f4d2a259f55f2"
+    ],
+    "source/atelier.py": [
+      "peach-rig/2026-11-23-front-v12/source/atelier.py",
+      "b7b84ba91bf6661834225a9ad82fe0f0f451966fe290238d557b11d6f4b29a7e"
+    ],
+    "source/build.py": [
+      "peach-rig/2026-11-23-front-v12/source/build.py",
+      "cc62f29050b64ab373d95e326fbc22a94bc3dc47e00fed820765e77e0cc440db"
+    ],
+    "source/collar_paint.py": [
+      "peach-rig/2026-11-23-front-v12/source/collar_paint.py",
+      "0dc8d725a811bb2cf94f356b257b0ccb541bb6d64632a55d1dd59c03cf7a1559"
+    ],
+    "source/crown_paint.py": [
+      "peach-rig/2026-11-23-front-v12/source/crown_paint.py",
+      "4e6258764622ca0d0a19f248e37c3cd9eca01c9b3a4ecfa1afeb9b9c9e65b498"
+    ],
+    "source/expression_art.py": [
+      "peach-rig/2026-11-23-front-v12/source/expression_art.py",
+      "7a864498550a7008c16f98b37f03102850b6417449c1d8ec1cb53faeca5cdea5"
+    ],
+    "source/expression_ui.js": [
+      "peach-rig/2026-11-23-front-v12/source/expression_ui.js",
+      "37c4295519bc3698d62027d4ad3366f62e764af70b1d4ac27616051345b3dec3"
+    ],
+    "source/face_art.py": [
+      "peach-rig/2026-11-23-front-v12/source/face_art.py",
+      "124b6c9c3111446b348ec6034ae18309b0c873fccb2cbe6cb8176b77de646559"
+    ],
+    "source/fringe_ink.py": [
+      "peach-rig/2026-11-23-front-v12/source/fringe_ink.py",
+      "cbd6f920b6ddc2dfd5b1419c889dbcfe8ff880582a757c89177b6ba1b79ed455"
+    ],
+    "source/gesture.py": [
+      "peach-rig/2026-11-23-front-v12/source/gesture.py",
+      "39fc1baea1be924584562a0d89c554fb9ca696be5f3ed87efeadd64ff9fd5a6c"
+    ],
+    "source/hand_art.py": [
+      "peach-rig/2026-11-23-front-v12/source/hand_art.py",
+      "ea2533a07928d58dcdb6cb33f3584aeb67d0954892a46d5db2583ae4a06f6ca5"
+    ],
+    "source/headrig.py": [
+      "peach-rig/2026-11-23-front-v12/source/headrig.py",
+      "0adb8e99059ab47c382e002e31816d941fb38b3b41007ea8226598b7447781d1"
+    ],
+    "source/hem_art.py": [
+      "peach-rig/2026-11-23-front-v12/source/hem_art.py",
+      "007c23eac737632869e23da05da899410f912cd1deea9ff919dfd45cef244fee"
+    ],
+    "source/lift_route.py": [
+      "peach-rig/2026-11-23-front-v12/source/lift_route.py",
+      "65395443ab1311e86aab28fe44955de13de3c371dbbc6b1b4839420466505643"
+    ],
+    "source/material.py": [
+      "peach-rig/2026-11-23-front-v12/source/material.py",
+      "eb169661ba0d0a42d0e0cc6a8d9d3731a30e4d342c3f0d0290542ce4c4a71837"
+    ],
+    "source/matte.py": [
+      "peach-rig/2026-11-23-front-v12/source/matte.py",
+      "c69ff5da6bcdcd8e4878fb64f9aeaa8aa6fef7936495a8fc0b7bc0126ac92b5b"
+    ],
+    "source/ownership.py": [
+      "peach-rig/2026-11-23-front-v12/source/ownership.py",
+      "833313e561e56754c19c82cbdfac3f89ca2385290a2bb4b7fa000343154c008c"
+    ],
+    "source/plates.py": [
+      "peach-rig/2026-11-23-front-v12/source/plates.py",
+      "f00acb0ef8b8644f82f62f9bf36078e09777529186ad96f466d8f72f5d9d2b32"
+    ],
+    "source/sleeve_art.py": [
+      "peach-rig/2026-11-23-front-v12/source/sleeve_art.py",
+      "277518f9fc884a5f7c683d05558f193cd7c915de140ee7862f7c45a4adb2572a"
+    ],
+    "source/template.html": [
+      "peach-rig/2026-11-23-front-v12/source/template.html",
+      "f5c33a225381eb9a1544e14792be57d9cef37db5d1c2d0334fea184323399820"
+    ],
+    "source/trouser_inseams.svg": [
+      "peach-rig/2026-11-23-front-v12/source/trouser_inseams.svg",
+      "01dd73df1edfe7b0962ed0669241dbf539fc6f9ccb59f3fefc6a9fca4e8b3f58"
+    ],
+    "source/trouser_paint.py": [
+      "peach-rig/2026-11-23-front-v12/source/trouser_paint.py",
+      "fbb813f272b09765930219584405b0c9fd261f4faa6ff2484642400049761d6c"
+    ],
+    "source/turn_keys.py": [
+      "peach-rig/2026-11-23-front-v12/source/turn_keys.py",
+      "9f902cb4b65831aaeb1f161e40eacfaaaf71eb81c24c4840dc237c585137d917"
+    ],
+    "source/wrist_rig.py": [
+      "peach-rig/2026-11-23-front-v12/source/wrist_rig.py",
+      "dd0355e0ec05da6953027a2317e8c358e247cbbfcfa96ec6188dba1602571134"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}

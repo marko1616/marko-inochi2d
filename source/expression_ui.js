@@ -24,3 +24,40 @@ recall.disabled=!custom;recall.textContent='调用我的表情';recall.onclick=(
 storeFace.textContent='记住当前表情';storeFace.onclick=()=>{custom=exprState.slice();recall.disabled=false;try{localStorage.setItem(key,JSON.stringify(custom));storeFace.title='已保存到当前浏览器'}catch(e){storeFace.title='当前页面内可调用，关闭后不保留'}};
 ep.append(storeFace,recall);controls.prepend(ep);
 document.getElementById('reset').addEventListener('click',()=>setExpression([0,0,0,0]));setExpression([0,0,0,0]);
+
+// A short voluntary acting beat. Never write performance samples into the saved expression.
+let reactionStart=null,reactionKind='smile',drawExpr=exprState.slice();
+const beat=document.createElement('button');beat.id='reaction';beat.textContent='小动作 · 瞥一眼再偷笑';
+const puzzled=document.createElement('button');puzzled.id='reaction2';puzzled.textContent='嗯？ · 慢半拍';
+function startBeat(kind){if(reactionStart===null){reactionKind=kind;reactionStart=performance.now()}}
+ep.insertBefore(beat,ep.children[1]);beat.after(puzzled);beat.onclick=()=>startBeat('smile');puzzled.onclick=()=>startBeat('huh');
+document.addEventListener('input',()=>{reactionStart=null},true);
+document.getElementById('reset').addEventListener('click',()=>{reactionStart=null});
+for(const [btn] of exprBtns)btn.addEventListener('click',()=>{reactionStart=null});recall.addEventListener('click',()=>{reactionStart=null});
+function performFace(now){
+ drawExpr=exprState.slice();if(reactionStart===null)return;
+ const t=(now-reactionStart)/1000;
+ if(t>=2.20){reactionStart=null;return}
+ const bump=(a,b,c,d)=>smooth(a,b,t)*(1-smooth(c,d,t));
+ if(reactionKind==='huh'){
+  // "Late to answer": gaze arrives before the tilt; only then does the
+  // jaw part. Hold the slightly hooded lids through the reply, not a blink.
+  const look=bump(.02,.20,1.52,2.05),lids=bump(.12,.40,1.44,1.94),
+        tilt=bump(.26,.68,1.54,2.16),brow=bump(.17,.43,1.40,1.95),
+        jaw=bump(.53,.87,1.48,1.93);
+  vals[15]=mix(vals[15],-.92,look);vals[16]=mix(vals[16],.10,look);
+  vals[0]=mix(vals[0],.71,tilt);vals[20]=mix(vals[20],-.47,tilt);
+  vals[21]=mix(vals[21],.26,tilt);
+  vals[4]=Math.max(vals[4],.46*lids);
+  drawExpr[0]=mix(drawExpr[0],-.38,brow);drawExpr[1]=mix(drawExpr[1],.30,brow*.94);
+  drawExpr[2]=mix(drawExpr[2],1,jaw);drawExpr[3]=mix(drawExpr[3],-.21,jaw);
+  return
+ }
+ const gaze=bump(.00,.12,.91,1.40),ask=bump(.15,.43,1.00,1.55),lead=bump(.23,.61,1.33,2.14),lip=bump(.44,.83,1.35,1.91),soft=bump(.53,.78,1.22,1.67);
+ const mv=(i,d,k)=>{vals[i]=mix(vals[i],d,k)};
+ mv(15,.82,gaze*.91);mv(16,-.27,gaze*.76);mv(20,.35,lead*.90);mv(21,.15,lead*.80);mv(0,-.36,lead*.84);
+ // Keep a deliberately closed eye shut, including when this beat overlaps a blink.
+ vals[4]=Math.max(vals[4],.14*soft);
+ drawExpr[0]=mix(drawExpr[0],.78,ask*.91);drawExpr[1]=mix(drawExpr[1],-.26,ask*.72);
+ drawExpr[2]=mix(drawExpr[2],.66,lip*.94);drawExpr[3]=mix(drawExpr[3],.96,lip);
+}

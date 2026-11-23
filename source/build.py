@@ -83,7 +83,9 @@ for y in range(248,270):
  for x in list(range(224,260))+list(range(389,425)):
   wt=clip((270-y)/12)
   body[y,x]=np.round(body[y,x]*(1-wt)+np.array([*im[y,x],round(a[y,x]*255)])*wt)
-exec(Path('gesture.py').read_text());arms=gesture_parts();clean_coat();exec(Path("hem_art.py").read_text());garb=hem_plates(garments());head,roots=separate_head();exec(Path("collar_paint.py").read_text());paint_collar();exec(Path("ownership.py").read_text());under,hair=new_parts(head);exec(Path("fringe_ink.py").read_text());hair=refine_fringe(hair);exec(Path("face_art.py").read_text());under,eyesOut=refine_face(under,split_eyes(eyes));Image.fromarray(body).save('plate.png')
+exec(Path('gesture.py').read_text());arms=gesture_parts();clean_coat();exec(Path("hem_art.py").read_text());garb=hem_plates(garments());head,roots=separate_head();exec(Path("collar_paint.py").read_text());paint_collar();exec(Path("ownership.py").read_text());under,hair=new_parts(head);exec(Path("fringe_ink.py").read_text());hair=refine_fringe(hair);exec(Path("face_art.py").read_text());under,eyesOut=refine_face(under,split_eyes(eyes))
+exec(Path('trouser_paint.py').read_text());paint_inseams(body)
+Image.fromarray(body).save('plate.png')
 exec(Path('expression_art.py').read_text());under=expression_parts(under);hair=expression_clean_hair(hair)
 for q in hem_returns():add(*q)
 add('Front silhouette',body,(0,0,573,1024),list(range(0,573,16))+[573],list(range(0,1024,16))+[1024])
@@ -104,8 +106,13 @@ tf=dict(trans=[0,0,0],rot=[0,0,0],scale=[1,1])
 def node(i,n,t,z):return dict(uuid=i,name=n,type=t,enabled=True,zsort=z,transform=tf,lockToRoot=False)
 root=node(1,'Root','Node',0);root['children']=[];pp=[]
 for i,p in enumerate(params):
+ if p=='Head pitch':continue
  one=p=='Blink';pp.append(dict(uuid=100+i,name=p,is_vec2=False,min=[0 if one else -1,0],max=[1,1],defaults=[0,0],axis_points=[[0,.96,.99,1] if one else [0,.5,1],[0]],bindings=[]))
 for i,(n,pts,mesh) in enumerate(layers):
+ owner='Face paint' if n in EXPR_OWNERS else n
+ if facial_surface(owner):
+  verts=mesh['verts']
+  for k,(x,y) in enumerate(pts):verts[2*k+1]+=short_rest(x,y,owner)
  nd=node(i+2,n,'Part',-i);nd.update(mesh=mesh,textures=[i],blend_mode='Normal',tint=[1,1,1],screenTint=[0,0,0],mask_threshold=.5,opacity=1);root['children'].append(nd)
  for p in pp:
   name=p['name']; side=n[:1]; isarm=n[2:] in ('Sleeve','Cuff','Glove') and name==side+' arm'; iswrist=n[2:]=='Glove' and name==side+' wrist'
@@ -114,19 +121,20 @@ for i,(n,pts,mesh) in enumerate(layers):
    # At full closure, no part of the eye aperture is a legal light source.
    # This applies in INP as well as HTML; the lid artwork remains visible.
    p['bindings'].append(dict(node=i+2,param_name='opacity',values=[[1],[1],[1],[0]],isSet=[[True]]*4,interpolate_mode='Nearest'))
-  if n in ('Ear L','Ear R') and name in ('Head yaw','Head pitch','Breath'):
-   # Independent skull socket + locally projected rigid pinna.
+  if name=='Head yaw':
+   # Keep prior yaw UUID and native X semantics. Pitch is the Y component
+   # of this same Inochi parameter, so corners can have their own keyed art.
+   ks=[-1,0,1];hs=[-1,-.5,0,.5,1]
+   p.update(is_vec2=True,min=[-1,-1],max=[1,1],axis_points=[[0,.25,.5,.75,1],[0,.5,1]])
+   if facial_surface(owner):
+    g=[[[skull_key(x,y,owner,h,v) for x,y in pts] for v in ks] for h in hs]
+    p['bindings'].append(dict(node=i+2,param_name='deform',values=g,isSet=[[True]*3 for h in hs],interpolate_mode='Linear'))
+   continue
+  if n in ('Ear L','Ear R') and name=='Breath':
    x,y=(264,119) if n=='Ear L' else (391,119)
-   ks=[-1,-.5,0,.5,1] if name=='Head yaw' else [-1,0,1]
-   if name=='Head yaw':
-    p['axis_points'][0]=[0,.25,.5,.75,1]
-    ds=[turn_key(x,y,'Outer L' if n=='Ear L' else 'Outer R',s) for s in ks]
-   else:
-    dx,dy=delta(name,x,y,'Scalp');ds=[(s*dx,s*dy) for s in ks]
-   if name!='Breath':
-    p['bindings'].append(dict(node=i+2,param_name='deform',values=[[[ear_project(n,xx,yy,name,s) for xx,yy in pts]] for s in ks],isSet=[[True] for s in ks],interpolate_mode='Linear'))
+   d=delta(name,x,y,'Scalp')
    for dim,field in enumerate(('transform.t.x','transform.t.y')):
-    p['bindings'].append(dict(node=i+2,param_name=field,values=[[round(float(d[dim]),5)] for d in ds],isSet=[[True] for s in ks],interpolate_mode='Linear'))
+    p['bindings'].append(dict(node=i+2,param_name=field,values=[[round(s*d[dim],5)] for s in (-1,0,1)],isSet=[[True]]*3,interpolate_mode='Linear'))
    continue
   if n in gesture_hand_names:continue
   if n in gesture_names and name==side+' arm':
@@ -137,10 +145,6 @@ for i,(n,pts,mesh) in enumerate(layers):
    if n.endswith('Elbow pleat'):
     p['bindings'].append(dict(node=i+2,param_name='opacity',values=[[round(elbow_pleat_opacity(ak),4)]*3 for ak in ks],isSet=[[True]*3 for a in ks],interpolate_mode='Linear'))
    continue
-  elif name=='Head yaw':
-   ks=[-1,-.5,0,.5,1];p['axis_points'][0]=[0,.25,.5,.75,1]
-   values=[[[turn_key(x,y,'Face paint' if n in EXPR_OWNERS else n,s) for x,y in pts]] for s in ks]
-   if all(dx==0 and dy==0 for dx,dy in values[-1][0]):continue
   else:
    d=[[round(float(t),4) for t in delta(name,x,y,n)] for x,y in pts]
    if not any(v!=[0,0] for v in d):continue

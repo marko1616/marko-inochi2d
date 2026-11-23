@@ -47,3 +47,68 @@ def ear_project(side,x,y,axis,key):
   return [round((math.cos(a)-1)*u+math.sin(a)*z,5),0.]
  a=math.radians(12)*key
  return [0.,round((math.cos(a)-1)*v+math.sin(a)*z,5)]
+
+# Peach 12: the short lower face is the *rest drawing*, not a pitch extremum.
+# Positive pitch looks downward. Rotation around x is applied after yaw; both
+# controls index one 2D key surface, including compound-pose corrections.
+def facial_surface(n):
+ return (n in ('Scalp','Face paint','Brows and closed lids','Rear bob') or
+         n.startswith(('Eye ','Ear ','Fringe','Cheek','Outer')) or
+         ' lock ' in n or 'nape bridge' in n)
+
+def short_rest(x,y,n):
+ if not facial_surface(n) or n.startswith('Ear '):return 0.
+ # Soften spatially toward the bob/outer hair, rather than moving the mask
+ # below a static jaw. Keep neck, ears, and all pixels above brow unchanged.
+ a=min(1.,max(0.,(y-163.)/40.))
+ b=min(1.,max(0.,(y-204.)/61.))
+ a=a*a*(3-2*a)
+ weight=math.exp(-((x-326.)/89.)**4)
+ if ' lock ' in n or 'nape bridge' in n:weight*=clip((312.-y)/35.)
+ # Very small lip shelf: slide the lower-lip drawing with its local bit
+ # of cheek, not by translating the mouth sprite independently.
+ lip=1.15*math.exp(-((y-240.5)/10.)**2-((x-327.)/33.)**2)
+ return (2.8*a-7.9*b)*weight+lip
+
+def skull_key(x,y,n,h,v):
+ # A rotation envelope: corner keys should not equal the sum of two
+ # full single-axis poses. At pure yaw keep the approved eye widths.
+ h=h*(1-.16*v*v);v=v*(1-.12*h*h)
+ yaw,pitch=math.radians(15.)*h,math.radians(8.)*v
+ cp,sp=math.cos(pitch),math.sin(pitch)
+ cy,sy=math.cos(yaw),math.sin(yaw)
+ ear=n.startswith('Ear ')
+ lock=' lock ' in n or 'nape bridge' in n
+ def plane_z(px,py):
+  # Shallow lower facial plane: NEVER use the jaw as a fixed anchor while
+  # sliding the eye sockets up/down (11B). Nose has a small extra relief.
+  profile=interp(py,[(58,-10),(85,0),(110,12),(161,36),(183,40),
+                     (202,41),(220,42),(232,40),(246,37),(265,33),(289,28)])
+  lateral=math.exp(-((px-326.)/105.)**2)
+  return profile*(.32+.68*lateral)
+ if ear:
+  bx,by=(264,119) if n=='Ear L' else (391,119)
+  dx,dy=turn_key(bx,by,'Outer L' if n=='Ear L' else 'Outer R',h)
+  # Rigid local pinna, projected as a plane set in the same moving skull.
+  u,w=x-bx,y-by;z=(.30 if n=='Ear L' else -.30)*u-.20*w
+  a=math.radians(21.)*h;C,S=math.cos(a),math.sin(a)
+  dx+=(C-1)*u+S*z
+  dy+=(cp-1)*(by-185.)+sp*(plane_z(bx,by)*cy-(bx-326.)*sy)
+  dy+=(cp-1)*w+sp*(C*z-S*u)
+ else:
+  dx,dy=turn_key(x,y,n,h)
+  if lock:
+   rootwt=clip((395.-y)/120.)
+   dz=(8.*cy-(x-326.)*sy)*sp
+   dy+=rootwt*((cp-1)*(y-185.)+dz)
+  else:
+   z=plane_z(x,y)
+   if n=='Rear bob':
+    # The nape curls forward below the cheek. Using one rear-plane depth
+    # all the way to the bottom exposed it like a second dark jaw on upturns.
+    t=clip((y-206.)/49.)*math.exp(-((x-326.)/72.)**4)
+    z=9.+t*(z-9.)
+   # Center of rotation is behind the face. The near and far cheek differ
+   # in depth after yaw, not by shearing their screen triangles independently.
+   dy+=(cp-1)*(y+short_rest(x,y,n)-185.)+sp*(z*cy-(x-326.)*sy)
+ return [round(dx,4),round(dy,4)]
