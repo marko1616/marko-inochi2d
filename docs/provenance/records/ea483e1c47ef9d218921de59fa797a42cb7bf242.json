@@ -1,0 +1,12 @@
+{
+  "original": "ea483e1c47ef9d218921de59fa797a42cb7bf242",
+  "subject": "art(peach-rig): audition four synchronized brow performances",
+  "source_directory": "peach-rig/2026-11-23-expression-pairs-03/",
+  "files": {
+    "auditions/03/index.html": [
+      "peach-rig/2026-11-23-expression-pairs-03/index.html",
+      "cd7aa639423bd76af16efdb23ae45236c044e04367b760e94d097e14c0791208"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
