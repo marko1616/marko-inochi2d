@@ -1,0 +1,13 @@
+tree 1f6b9edf82462aa56055e4e18eeeefa9e9e07443
+parent 559015c2278982576df4f3d951d71d0569142788
+author marko-bot <marko-bot@marko1616.com> 1795435470 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795435470 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawQrzgAKCRASxDLkXAmJ
+ GeT5AP0WPEViD+NYtamvs7iy4FEQjNayDpXRNa0uAXOHyd93TwEAyQdUf7vP0cwI
+ 1+dMi2vzEerwxTdJR6T9lLG/5sEGWAo=
+ =J5ak
+ -----END PGP SIGNATURE-----
+
+fix(peach-rig): restore fringe contour and key near and far face planes

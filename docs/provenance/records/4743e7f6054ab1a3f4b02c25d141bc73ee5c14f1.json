@@ -1,0 +1,12 @@
+{
+  "original": "4743e7f6054ab1a3f4b02c25d141bc73ee5c14f1",
+  "subject": "fix(peach-rig): restore fringe contour and key near and far face planes",
+  "source_directory": "peach-rig/2026-11-23-front-v5/",
+  "files": {
+    "historical-player/preview.html": [
+      "peach-rig/2026-11-23-front-v5/preview.html",
+      "30cc61b2a5febfd0a962110df36c749dbc93a5b2dc862c564e0c788aa54de9ff"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
