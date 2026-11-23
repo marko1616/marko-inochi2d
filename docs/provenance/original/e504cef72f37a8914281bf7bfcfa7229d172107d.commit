@@ -1,0 +1,13 @@
+tree 15eeaea9ac0409b96bc0d04571648168d6aeb642
+parent 99c3e9f34181f00a64b7323ef88ba18de160b4d2
+author marko-bot <marko-bot@marko1616.com> 1795432921 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795432921 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawQh2QAKCRASxDLkXAmJ
+ Ge4iAP4tMgoSURXghSVYUrIltRESVMD83AVVYtt5jtrq5c13zQD/UoPHq1dwT27e
+ TADHpwvgiCzvMV1LLidydZN9WvZ36w4=
+ =7ZKz
+ -----END PGP SIGNATURE-----
+
+feat(peach-rig): deliver offline front puppet with fox tail

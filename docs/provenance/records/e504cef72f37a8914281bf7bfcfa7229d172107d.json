@@ -1,0 +1,12 @@
+{
+  "original": "e504cef72f37a8914281bf7bfcfa7229d172107d",
+  "subject": "feat(peach-rig): deliver offline front puppet with fox tail",
+  "source_directory": "peach-rig/2026-11-23-front/",
+  "files": {
+    "historical-player/preview.html": [
+      "peach-rig/2026-11-23-front/preview.html",
+      "e62bb9604160a7f713f3d0b02c5e5ef56ebd4db2dc13d5659e47cf734118f187"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
