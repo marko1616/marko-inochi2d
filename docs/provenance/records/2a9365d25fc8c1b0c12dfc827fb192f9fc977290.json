@@ -1,0 +1,84 @@
+{
+  "original": "2a9365d25fc8c1b0c12dfc827fb192f9fc977290",
+  "subject": "fix(peach-rig): repaint ear roots and overlap sleeve and collar seams",
+  "source_directory": "peach-rig/2026-11-23-front-v7/",
+  "files": {
+    "source/art/front.png": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/art/front.png",
+      "af705956bc4f57c0262b6448e97ca6f5225e9acfca8eb35b9da241dcf1367482"
+    ],
+    "source/art/tail.png": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/art/tail.png",
+      "4de4aff1d6656a5ca3d43bf10cfd1c3e604331cb2156495d132f4d2a259f55f2"
+    ],
+    "source/atelier.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/atelier.py",
+      "f3bd639cf170a949e2f7f02e4e54fae826ebba9473d9df50bad298a089628dca"
+    ],
+    "source/build.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/build.py",
+      "7c1cc4c0371f240150d1428001f55ad64a5f06a98806885076d9f05d3800855c"
+    ],
+    "source/collar_paint.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/collar_paint.py",
+      "0dc8d725a811bb2cf94f356b257b0ccb541bb6d64632a55d1dd59c03cf7a1559"
+    ],
+    "source/crown_paint.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/crown_paint.py",
+      "4e6258764622ca0d0a19f248e37c3cd9eca01c9b3a4ecfa1afeb9b9c9e65b498"
+    ],
+    "source/face_art.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/face_art.py",
+      "124b6c9c3111446b348ec6034ae18309b0c873fccb2cbe6cb8176b77de646559"
+    ],
+    "source/fringe_ink.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/fringe_ink.py",
+      "cbd6f920b6ddc2dfd5b1419c889dbcfe8ff880582a757c89177b6ba1b79ed455"
+    ],
+    "source/gesture.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/gesture.py",
+      "ebc20134c45a42c18883a1a05541a18066528e9b35f7519ecfe6a44614bb0421"
+    ],
+    "source/headrig.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/headrig.py",
+      "5f8bbb5a48993f0ffb772be29b822607fa92fa06a79b3002feb799280224b8dd"
+    ],
+    "source/hem_art.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/hem_art.py",
+      "95cd908852eb6b95e422307e5febed0d8603854d241725aa07cad6b023571c48"
+    ],
+    "source/material.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/material.py",
+      "eb169661ba0d0a42d0e0cc6a8d9d3731a30e4d342c3f0d0290542ce4c4a71837"
+    ],
+    "source/matte.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/matte.py",
+      "c69ff5da6bcdcd8e4878fb64f9aeaa8aa6fef7936495a8fc0b7bc0126ac92b5b"
+    ],
+    "source/ownership.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/ownership.py",
+      "2e0965f1dc84756b32b933b54962d1c6502edf0ef5065fb29b6603a8613b4ce0"
+    ],
+    "source/plates.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/plates.py",
+      "f00acb0ef8b8644f82f62f9bf36078e09777529186ad96f466d8f72f5d9d2b32"
+    ],
+    "source/sleeve_art.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/sleeve_art.py",
+      "054d5035079e5c0c9c96bc4bfeb1e269303a48479372d32c88b81c5a798a7beb"
+    ],
+    "source/turn_keys.py": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/turn_keys.py",
+      "cc24bf293510761fb8d1f363e330ac54be07283ea204fa96fa0b19508335f337"
+    ],
+    "source/template.html": [
+      "peach-rig/2026-11-23-front-v7/peach07.tar.gz!source/template.html",
+      "236d64b7425f94af1485f549508177e5d459b57577ac9e5a14f11a83c402cf0d"
+    ],
+    "historical-player/preview.html": [
+      "peach-rig/2026-11-23-front-v7/preview.html",
+      "345e2295b010420de3b60ef53e893eeb6d78ecd87ba4620f79f15d16c57f7445"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
