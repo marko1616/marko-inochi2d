@@ -1,0 +1,100 @@
+{
+  "original": "f508e264f50059f030ae35b3931a220e3d0b4d6b",
+  "subject": "feat(peach-rig): add independent expressive brows and mouth",
+  "source_directory": "peach-rig/2026-11-23-front-v11/",
+  "files": {
+    "source/art/front.png": [
+      "peach-rig/2026-11-23-front-v11/two/source/art/front.png",
+      "af705956bc4f57c0262b6448e97ca6f5225e9acfca8eb35b9da241dcf1367482"
+    ],
+    "source/art/tail.png": [
+      "peach-rig/2026-11-23-front-v11/two/source/art/tail.png",
+      "4de4aff1d6656a5ca3d43bf10cfd1c3e604331cb2156495d132f4d2a259f55f2"
+    ],
+    "source/atelier.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/atelier.py",
+      "b7b84ba91bf6661834225a9ad82fe0f0f451966fe290238d557b11d6f4b29a7e"
+    ],
+    "source/build.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/build.py",
+      "6cee91806a2411cf5234cc0ceb2bb72b411fc7c1715761550c6006a6186b8017"
+    ],
+    "source/collar_paint.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/collar_paint.py",
+      "0dc8d725a811bb2cf94f356b257b0ccb541bb6d64632a55d1dd59c03cf7a1559"
+    ],
+    "source/crown_paint.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/crown_paint.py",
+      "4e6258764622ca0d0a19f248e37c3cd9eca01c9b3a4ecfa1afeb9b9c9e65b498"
+    ],
+    "source/expression_art.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/expression_art.py",
+      "10d34bbc60e3814d206042ff3a44f593ea67075b32ca83aeca2971505382ef13"
+    ],
+    "source/expression_ui.js": [
+      "peach-rig/2026-11-23-front-v11/two/source/expression_ui.js",
+      "c9f72a4ab6e567973946407872c2718f441e754002150415b5c6198ad1268d02"
+    ],
+    "source/face_art.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/face_art.py",
+      "124b6c9c3111446b348ec6034ae18309b0c873fccb2cbe6cb8176b77de646559"
+    ],
+    "source/fringe_ink.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/fringe_ink.py",
+      "cbd6f920b6ddc2dfd5b1419c889dbcfe8ff880582a757c89177b6ba1b79ed455"
+    ],
+    "source/gesture.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/gesture.py",
+      "39fc1baea1be924584562a0d89c554fb9ca696be5f3ed87efeadd64ff9fd5a6c"
+    ],
+    "source/hand_art.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/hand_art.py",
+      "ea2533a07928d58dcdb6cb33f3584aeb67d0954892a46d5db2583ae4a06f6ca5"
+    ],
+    "source/headrig.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/headrig.py",
+      "0adb8e99059ab47c382e002e31816d941fb38b3b41007ea8226598b7447781d1"
+    ],
+    "source/hem_art.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/hem_art.py",
+      "007c23eac737632869e23da05da899410f912cd1deea9ff919dfd45cef244fee"
+    ],
+    "source/lift_route.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/lift_route.py",
+      "65395443ab1311e86aab28fe44955de13de3c371dbbc6b1b4839420466505643"
+    ],
+    "source/material.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/material.py",
+      "eb169661ba0d0a42d0e0cc6a8d9d3731a30e4d342c3f0d0290542ce4c4a71837"
+    ],
+    "source/matte.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/matte.py",
+      "c69ff5da6bcdcd8e4878fb64f9aeaa8aa6fef7936495a8fc0b7bc0126ac92b5b"
+    ],
+    "source/ownership.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/ownership.py",
+      "833313e561e56754c19c82cbdfac3f89ca2385290a2bb4b7fa000343154c008c"
+    ],
+    "source/plates.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/plates.py",
+      "f00acb0ef8b8644f82f62f9bf36078e09777529186ad96f466d8f72f5d9d2b32"
+    ],
+    "source/sleeve_art.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/sleeve_art.py",
+      "277518f9fc884a5f7c683d05558f193cd7c915de140ee7862f7c45a4adb2572a"
+    ],
+    "source/template.html": [
+      "peach-rig/2026-11-23-front-v11/two/source/template.html",
+      "c3797e8e21b07cc5a9553a5c08c03fb21eb33ed570bec8ee65831fd28a679c49"
+    ],
+    "source/turn_keys.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/turn_keys.py",
+      "7e98faafbb89d7a65bda56ea355ce84e381d3f10c56e7b193eacc876ee52c5a1"
+    ],
+    "source/wrist_rig.py": [
+      "peach-rig/2026-11-23-front-v11/two/source/wrist_rig.py",
+      "dd0355e0ec05da6953027a2317e8c358e247cbbfcfa96ec6188dba1602571134"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
