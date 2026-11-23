@@ -1,0 +1,48 @@
+{
+  "original": "02fc19965c9289b629a803b63042dd0f63d08c00",
+  "subject": "docs(peach-rig): isolate local matte defects from fine texture",
+  "source_directory": "peach-rig/2026-11-23-front-v11-release/",
+  "files": {
+    "docs/studies/v11/study.json": [
+      "peach-rig/2026-11-23-front-v11-release/study/study.json",
+      "59b74dce07140c88d96ecefb01ed83666739d1339254dfad8da89d918d5cde06"
+    ],
+    "docs/studies/v11/index.html": [
+      "peach-rig/2026-11-23-front-v11-release/study/index.html",
+      "d1c77d69d8efc7748f01c556b684fd3c48b648f46785558c55af903f8c57305b"
+    ],
+    "docs/studies/v11/cloth-0.png": [
+      "peach-rig/2026-11-23-front-v11-release/study/cloth-0.png",
+      "49fd57776ac232d995fc2bdb85bdc6fc3bd8c86da981afc6c2e114c91c8ec700"
+    ],
+    "docs/studies/v11/cloth-1.png": [
+      "peach-rig/2026-11-23-front-v11-release/study/cloth-1.png",
+      "8e9a33b1e2d6965c62e6a2c7824e3848efb20e4a5e317395590c35aeadfcdce6"
+    ],
+    "docs/studies/v11/hair-0.png": [
+      "peach-rig/2026-11-23-front-v11-release/study/hair-0.png",
+      "77f035ae55856b953d4bfe8227d5645acdd0eb3e51ed092f44257b3e200c97b3"
+    ],
+    "docs/studies/v11/hair-1.png": [
+      "peach-rig/2026-11-23-front-v11-release/study/hair-1.png",
+      "a6ac82e32880394a6b7677c386012159691be502df887477daca5572af04ac1f"
+    ],
+    "docs/studies/v11/pants-0.png": [
+      "peach-rig/2026-11-23-front-v11-release/study/pants-0.png",
+      "f46527e656a52af06c51d10e4565ec28cac1444c0cf6e92ec29a898e5b19a176"
+    ],
+    "docs/studies/v11/pants-1.png": [
+      "peach-rig/2026-11-23-front-v11-release/study/pants-1.png",
+      "8affcab041f33f61793495a161ba92686b38c622cee6f772232ac0c8e160cbd6"
+    ],
+    "docs/studies/v11/pocket-0.png": [
+      "peach-rig/2026-11-23-front-v11-release/study/pocket-0.png",
+      "b59a9efbd7e9a213f3db0ef4992fa3ba39ce43fc5a5fd24aab743b3eb6e5cc10"
+    ],
+    "docs/studies/v11/pocket-1.png": [
+      "peach-rig/2026-11-23-front-v11-release/study/pocket-1.png",
+      "a5f770bf359e7af7349a96335bb06ac53987f0cb048a888514b6488651a25b74"
+    ]
+  },
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}
