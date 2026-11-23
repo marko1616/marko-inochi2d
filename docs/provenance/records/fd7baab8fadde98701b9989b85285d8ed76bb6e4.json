@@ -1,0 +1,7 @@
+{
+  "original": "fd7baab8fadde98701b9989b85285d8ed76bb6e4",
+  "subject": "docs(peach-rig): audit occlusion and gesture continuity",
+  "source_directory": "peach-rig/2026-11-23-intuition-audit/",
+  "files": {},
+  "note": "Exact payload bytes for the listed files; historical commit metadata retained separately. Empty files map denotes a receipt/packaging or summarized milestone, not a byte-for-byte export of its private tree."
+}

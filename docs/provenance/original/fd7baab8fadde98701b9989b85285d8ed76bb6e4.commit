@@ -1,0 +1,13 @@
+tree 6eca86a5632535451aedeb3dee0d8e57925c512f
+parent 2a9365d25fc8c1b0c12dfc827fb192f9fc977290
+author marko-bot <marko-bot@marko1616.com> 1795438616 +0000
+committer marko-bot <marko-bot@marko1616.com> 1795438616 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ iHUEABYKAB0WIQT1v/vyArtiSXlikmYSxDLkXAmJGQUCawQ4GAAKCRASxDLkXAmJ
+ GfOdAQDK0eZ2yKwJrbRrd0vUWqXjGsKehZVBjQa9XwMaN8voEgD/aDHsQgJAMTfA
+ 11HLaPnEEEsOdhw79YyyBvhUBRMstgo=
+ =PKH9
+ -----END PGP SIGNATURE-----
+
+docs(peach-rig): audit occlusion and gesture continuity
