@@ -10,6 +10,8 @@ def front_matte(source):
     holes = [(0, 0), (332, 82), (223, 231), (422, 244),
              (461, 322), (188, 324), (445, 346), (204, 353),
              (178, 391), (463, 384), (160, 406), (486, 403)]
+    # Confirmed paper islands between the temple strands; not the lower-left ink.
+    holes += [(229, 172), (428, 186)]
     outside = np.isin(labels, [labels[y, x] for x, y in holes])
     if any(labels[y, x] == 0 for x, y in holes):
         raise ValueError('front-sheet registration changed')
