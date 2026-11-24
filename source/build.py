@@ -4,15 +4,10 @@ from pathlib import Path
 from io import BytesIO
 def src(p):return Path('art')/{'79340826':'front.png','34f9cec8':'tail.png'}[p]
 im=np.array(Image.open(src('79340826')).convert('RGB'))[:,:573].copy()
-dist=np.max(abs(im.astype(float)-[235,229,231]),axis=2)
-a=np.clip((dist-5)/10,0,1)
-_,lab,stats,_=cv2.connectedComponentsWithStats((a>.18).astype('uint8')); a[lab!=1+stats[1:,4].argmax()]=0
-# Retain pale interior highlights unless they communicate with sizeable background regions.
-_,lb,st,_=cv2.connectedComponentsWithStats((a<.9).astype('uint8'))
-for i in range(1,len(st)):
- if st[i,4]<45:a[lb==i]=1
-body=np.dstack((im,(a*255).astype('uint8')))
-exec(Path('matte.py').read_text());decontaminate(body,im)
+exec(Path('matte.py').read_text())
+im,alpha=front_matte(im)
+a=alpha.astype(float)/255
+body=np.dstack((im,alpha))
 layers=[]; textures=[]; params=['Head tilt','Breath','Hair sway','Ear flick','Blink','Tail sweep','L ends','R ends','Tail curl','L arm','R arm','L wrist','R wrist','Fringe','Cheeks','Gaze X','Gaze Y','Coat','Pocket lift','Ribbon flick','Head yaw','Head pitch']
 def clip(x):return min(1,max(0,x))
 def delta(name,x,y,part):
@@ -59,7 +54,15 @@ def add(name,arr,box,xs,ys):
    p=i*N+j;idx.extend([p,p+1,p+N,p+N,p+1,p+N+1])
  u=BytesIO();Image.fromarray(arr).save(u,format='PNG');textures.append(u.getvalue())
  layers.append((name,pts,dict(verts=[v for x,y in pts for v in (x-338,y-513)],uvs=[round(v,6) for x,y in pts for v in ((x-x0)/w,(y-y0)/h)],indices=idx,origin=[0,0])))
-tail=Image.open(src('34f9cec8')).convert('RGBA'); bb=tail.getchannel('A').point(lambda v:255 if v>28 else 0).getbbox();tail=tail.crop(bb).resize((321,282),Image.Resampling.LANCZOS)
+tail=Image.open(src('34f9cec8')).convert('RGBA')
+bb=tail.getchannel('A').point(lambda v:255 if v>28 else 0).getbbox()
+# Native brush already has antialiased ink. Clear only remote, nearly invisible
+# matte dust; never erode the connected fur or discard its soft fringe.
+ta=np.array(tail.getchannel('A'))
+near_fur=cv2.dilate((ta>=16).astype('uint8'),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13)))
+ta[(near_fur==0)&(ta<=4)]=0
+tail.putalpha(Image.fromarray(ta))
+tail=tail.crop(bb).resize((321,282),Image.Resampling.LANCZOS)
 tailarr=np.array(tail);tailarr[:,:,:3]=cv2.bilateralFilter(np.ascontiguousarray(tailarr[:,:,:3]),7,21,5)
 add('Fox brush',tailarr,(325,405,321,282),np.linspace(325,646,24).tolist(),np.linspace(405,687,23).tolist())
 eyes=[]

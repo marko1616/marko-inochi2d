@@ -1,16 +1,37 @@
-# Remove baked grey paper from boundary pixels; only the source-body matte.
-# Estimate a solid local contour colour from the neighbouring ink, then solve
-# observed = coverage*ink + (1-coverage)*paper rather than whitening the alpha.
-def decontaminate(body,source):
- rgb=source.astype(np.float32);bg=np.median(rgb[:,:50],axis=1)[:,None,:];v=rgb-bg
- dist=np.sqrt(np.sum(v*v,axis=2))
- region=cv2.dilate((body[:,:,3]<24).astype('uint8'),np.ones((7,7),'uint8')).astype(bool)&(body[:,:,3]>0)
- region[:306]=False
- peak=cv2.dilate(dist,np.ones((5,5),'uint8'))
- t=np.clip(dist/np.maximum(peak,1),0,1)
- cov=np.minimum(body[:,:,3]/255.,t)
- idx=region&(t<.94)
- # This changes only partially covered outer samples. Leave real fabric/ink inside untouched.
- linear=bg+v/np.maximum(t[:,:,None],.04)
- body[:,:,:3][idx]=np.clip(linear[idx],0,255).round().astype('uint8')
- body[:,:,3][idx]=np.round(cov[idx]*255).astype('uint8')
+"""Front-sheet matte in registered source pixels. Repaint neither interior nor ink."""
+def front_matte(source):
+    rgb = source.astype(np.float32)
+    paper = np.median(rgb[:, :50], axis=1)[:, None, :]
+    ink = paper - rgb
+    strength = ink.max(axis=2)
+    # Locate the outside and actual enclosed negative spaces. A cool highlight
+    # in the ear, shoe, iris or coat is NOT a hole even at the paper value.
+    _, labels = cv2.connectedComponents((strength <= 16).astype('uint8'), connectivity=4)
+    holes = [(0, 0), (332, 82), (223, 231), (422, 244),
+             (461, 322), (188, 324), (445, 346), (204, 353),
+             (178, 391), (463, 384), (160, 406), (486, 403)]
+    outside = np.isin(labels, [labels[y, x] for x, y in holes])
+    if any(labels[y, x] == 0 for x, y in holes):
+        raise ValueError('front-sheet registration changed')
+    # Detached noise is not part of the illustration.
+    _, cc, stats, _ = cv2.connectedComponentsWithStats((~outside).astype('uint8'))
+    solid = cc == 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
+    depth = cv2.distanceTransform(solid.astype('uint8'), cv2.DIST_L2, 5)
+    # Treat the first confident contour pixel as ink, NEVER continue stripping
+    # inward to the pale paint behind it. Only immediate boundary pixels qualify.
+    donor = np.maximum(1, cv2.dilate(strength.astype('float32'), np.ones((3, 3), 'uint8')))
+    frac = np.clip(strength / donor, 0, 1)
+    # A strongly pigmented line sample must remain fully opaque. A paper-
+    # coloured sharpening overshoot outside it has no positive ink coverage.
+    frac = np.where((frac >= .82) | (strength >= 95), 1., frac)
+    edge = (depth > 0) & (depth <= 1.41)
+    outside_near = ~solid & cv2.dilate(solid.astype('uint8'), np.ones((3, 3), 'uint8')).astype(bool)
+    coverage = np.where(solid, 1., 0.)
+    coverage[edge] = frac[edge]
+    valid = outside_near & (strength > 4) & (donor > 22)
+    coverage[valid] = frac[valid]
+    alpha = np.rint(255 * coverage).astype('uint8')
+    color = source.copy()
+    partial = (alpha > 0) & (alpha < 255)
+    color[partial] = np.clip(np.rint((paper - ink / np.maximum(coverage[:, :, None], .02))[partial]), 0, 255)
+    return color, alpha

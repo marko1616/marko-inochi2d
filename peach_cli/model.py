@@ -12,8 +12,8 @@ import sys
 import tempfile
 
 GOLDEN = {
-    "peach13.inp": "19abe1f76f3609ca7b6298ccc4c90db6cddb0d464b89fca441356629b814d3fe",
-    "preview.html": "d7654af7b0905f8d07e04d2dc6a98963c1690640dba0f42ef049308d2ca8f0db",
+    "peach13.inp": "c427eabfcd03d51fb8c1d6d4f5907d0ca74382feb9163ff7464231ccd23f517d",
+    "preview.html": "60434090b42848201093aa34bf07e2b28def9bc84e48111ecd72574f2ae52ac8",
 }
 
 
