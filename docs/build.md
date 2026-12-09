@@ -25,7 +25,7 @@
 
 - **首次安装中止**：已识别的私有目录可重试 setup；遇到同名未知目录会拒绝。先检查归属，再用文件管理器将冲突目录另存，不要删除无关数据。
 - **已有 dist**：想核对就选 Verify；想再构建就取另一个名字。构建或验签不需要 GitHub 身份。
-- **模型校验失败**：保留失败证据，核对源码提交与依赖。正式值：HTML `d7654af7b0905f8d07e04d2dc6a98963c1690640dba0f42ef049308d2ca8f0db`；INP `19abe1f76f3609ca7b6298ccc4c90db6cddb0d464b89fca441356629b814d3fe`。
+- **模型校验失败**：保留失败证据，核对源码提交与依赖。正式值：HTML `5582a4f1cbb3ceeea405125689776231e526ccbe2c61a41da6251922cefda59d`；INP `449d5a9c3f629635ceebb095995dc6355e08a2ea5301296dcd32bd610c014750`。
 - **回归工具**：`tests/` 是启动器与构建边界的单元测试。`tools/check_mesh.py` 读生成的 INP，检查头向网格；`tools/verify_history.py` 检查提交和见证签名，`tools/check_imports.py` 对照历史映射验文件。签名通过不替代实际构建和浏览器复测。
 
 浏览器回归工具 `tools/browser_qa.cjs` 是可选的维护工具，不随 Python 启动器下载浏览器。需要 Node.js、Playwright Core 与兼容的 Chromium；传入参数依次是预览 HTML、对应 INP、专用测试输出目录、可选的第五轮试镜 HTML。环境变量 `CHROME` 可指定浏览器，`PLAYWRIGHT_CORE` 可指定现有模块位置。只在空的测试输出目录中运行，它会生成或替换固定名称的截图和结果 JSON。测试以禁网浏览器上下文检查，完整视觉复核另见[制作与验收](authoring-and-qa.md)。
